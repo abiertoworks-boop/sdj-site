@@ -35,13 +35,20 @@ a{color:#1E6CA6}a:hover{color:#17273D}
 @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.85}}
 @keyframes sheen{0%{left:-70%}22%,100%{left:130%}}
 @keyframes barOn{from{background:#2C4363}to{background:#4FA3D9}}
-@property --edge{syntax:'<angle>';initial-value:0deg;inherits:false}
-@keyframes edgeRun{to{--edge:360deg}}
-@keyframes floatA{0%,100%{transform:translate3d(0,0,0) rotateX(0deg) rotateY(0deg)}50%{transform:translate3d(0,-12px,0) rotateX(2deg) rotateY(-2deg)}}
-@keyframes floatB{0%,100%{transform:translate3d(0,-5px,0) rotateX(-1.5deg) rotateY(2deg)}50%{transform:translate3d(0,9px,0) rotateX(1.5deg) rotateY(-1deg)}}
-.edge{position:relative;isolation:isolate}
-.edge::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;background:conic-gradient(from var(--edge),transparent 0deg 250deg,#4FA3D9 315deg,#8FBFE3 335deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
-.edge.on::before,.edge:hover::before,.edge:focus-within::before{opacity:1;animation:edgeRun 2.4s linear infinite}
+.cut{--c:26px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.cut-s{--c:14px}
+.cut-l{--c:44px}
+.frame{position:relative;padding:1px;background:linear-gradient(135deg,#8FBFE3 0%,#C9D5E4 30%,#C9D5E4 70%,#1E6CA6 100%)}
+.frame>.in{--c:25px}
+.frame.cut-l>.in{--c:43px}
+.tick{position:relative}
+.tick::before,.tick::after{content:"";position:absolute;width:18px;height:18px;pointer-events:none;z-index:3}
+.tick::before{right:12px;top:12px;border-top:2px solid #F5B700;border-right:2px solid #F5B700}
+.tick::after{left:12px;bottom:12px;border-bottom:2px solid #F5B700;border-left:2px solid #F5B700}
+.faq summary::-webkit-details-marker{display:none}
+.faq details[open] .faq-mark{transform:rotate(45deg)}
+.faq-mark{transition:transform .3s}
+@media (max-width: 720px){section h2{font-size:clamp(26px,7.4vw,40px)!important}.chk{columns:1!important}.pp{margin-top:0!important}.cut-pad{padding:36px 24px!important}}
 .zoom img{transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
 .zoom:hover img{transform:scale(1.07)}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
@@ -63,7 +70,6 @@ a{color:#1E6CA6}a:hover{color:#17273D}
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(4,10,20,.9) 0%, rgba(4,10,20,.72) 34%, rgba(4,10,20,.12) 62%, rgba(4,10,20,0) 100%)"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px)"></div>
 <div style="position: absolute; left: 5%; top: 130px; width: min(740px, 90%)">
-<p style="margin: 0 0 26px; display: flex; align-items: center; gap: 14px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; letter-spacing: .34em; color: #F5B700; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) .2s both"><span style="width: 40px; height: 1px; background: #F5B700"></span>JOIN THE FRONT LINE / RECRUIT</p>
 <h1 id="rec-hero-title" aria-label="ゲートの内側へ。空の玄関口を、守る仕事。" style="margin: 0; font-size: clamp(36px, 4vw, 58px); line-height: 1.32; font-weight: 900; letter-spacing: .01em">
 <span aria-hidden="true" style="display: block"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.300s both">ゲ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.345s both">ー</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.390s both">ト</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.435s both">の</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.480s both">内</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.525s both">側</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.570s both">へ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.615s both">。</span></span>
 <span aria-hidden="true" style="display: block"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.660s both">空</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.705s both">の</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.750s both">玄</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.795s both">関</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.840s both">口</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.885s both">を</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.930s both">、</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.975s both">守</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.020s both">る</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.065s both">仕</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.110s both">事</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.155s both">。</span></span>
@@ -74,8 +80,8 @@ a{color:#1E6CA6}a:hover{color:#17273D}
 <a href="#jobs" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border: 1px solid rgba(200,212,227,.45); color: #EEF3FA; border-radius: 999px; text-decoration: none; backdrop-filter: blur(6px); background: rgba(14,26,44,.35)">募集要項を見る</a>
 </div>
 </div>
-<div style="position: absolute; right: 5%; bottom: 48px; width: min(360px, 90%); padding: 20px 24px; border-radius: 16px; background: linear-gradient(155deg, rgba(31,51,80,.72), rgba(14,26,44,.6)); border: 1px solid rgba(143,191,227,.28); backdrop-filter: blur(10px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); animation: floatA 7s ease-in-out infinite">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: .28em; color: #8FBFE3"><span><span id="chip-code">STANDBY</span></span><span style="display: inline-flex; align-items: center; gap: 8px; color: #F5B700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5B700; box-shadow: 0 0 10px rgba(245,183,0,.9)"></span><span id="chip-en">READY</span></span></div>
+<div class="cut cut-s" style="position: absolute; right: 5%; bottom: 48px; width: min(360px, 90%); box-sizing: border-box; padding: 20px 24px; background: linear-gradient(155deg, rgba(31,51,80,.72), rgba(14,26,44,.6)); border: 1px solid rgba(143,191,227,.28); backdrop-filter: blur(10px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: .12em; color: #8FBFE3"><span><span id="chip-code">待機</span></span><span style="display: inline-flex; align-items: center; gap: 8px; color: #F5B700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5B700; box-shadow: 0 0 10px rgba(245,183,0,.9)"></span><span id="chip-en">準備</span></span></div>
 <p style="margin: 10px 0 0; font-size: 22px; font-weight: 900"><span id="chip-label">ゲートの手前</span></p>
 <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.8; color: #C8D4E3"><span id="chip-body">光が通路を進み、4つの確認を通り抜けていきます。</span></p>
 <div aria-hidden="true" style="margin-top: 14px; display: flex; gap: 6px"><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span></div>
@@ -84,26 +90,24 @@ a{color:#1E6CA6}a:hover{color:#17273D}
 
 <section style="padding: 110px 40px; background: #F3F6FA; color: #17273D">
 <div style="max-width: 1200px; margin: 0 auto">
-<p style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #1E6CA6">01 / BEFORE YOU APPLY</p>
 <h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900">応募の前に、よく聞かれること</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 20px">
-<div style="animation: floatA 8s ease-in-out -0.0s infinite"><div class="edge" style="padding: 28px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; box-shadow: 0 30px 60px -40px rgba(14,30,58,.45)"><p style="margin: 0 0 12px; font-size: 18px; font-weight: 700">資格がなくても大丈夫？</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">入社後の新任教育は合計20時間以上。研修期間中も給与が出ます。検定の費用負担などで資格取得を支援しています。</p></div></div>
-<div style="animation: floatA 8s ease-in-out -1.3s infinite"><div class="edge" style="padding: 28px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; box-shadow: 0 30px 60px -40px rgba(14,30,58,.45)"><p style="margin: 0 0 12px; font-size: 18px; font-weight: 700">島外からでも働ける？</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">寮・住宅補助と、引っ越し・移住の支援があります。石垣島・八重山にお住まいの方も歓迎です。</p></div></div>
-<div style="animation: floatA 8s ease-in-out -2.6s infinite"><div class="edge" style="padding: 28px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; box-shadow: 0 30px 60px -40px rgba(14,30,58,.45)"><p style="margin: 0 0 12px; font-size: 18px; font-weight: 700">女性も応募できる？</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">はい。女性の応募を歓迎しています。[女性スタッフの人数・更衣室などを載せるか確認]</p></div></div>
-<div style="animation: floatA 8s ease-in-out -3.9s infinite"><div class="edge" style="padding: 28px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; box-shadow: 0 30px 60px -40px rgba(14,30,58,.45)"><p style="margin: 0 0 12px; font-size: 18px; font-weight: 700">警備の経験は活かせる？</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">経験者・有資格者を歓迎しています。空港保安警備業務検定（2級・1級）には資格手当があります。</p></div></div>
-<div style="animation: floatA 8s ease-in-out -5.2s infinite"><div class="edge" style="padding: 28px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; box-shadow: 0 30px 60px -40px rgba(14,30,58,.45)"><p style="margin: 0 0 12px; font-size: 18px; font-weight: 700">英語は必要？</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">国際線・国際クルーズの検査があります。[必要な英語の程度・サポートを確認]</p></div></div>
-<div style="animation: floatA 8s ease-in-out -6.5s infinite"><div class="edge" style="padding: 28px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; box-shadow: 0 30px 60px -40px rgba(14,30,58,.45)"><p style="margin: 0 0 12px; font-size: 18px; font-weight: 700">未経験でも応募できる？</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">[未経験の受け入れ可否を確認。可なら「研修から始められます」と記載]</p></div></div>
+<div class="faq" style="border-top: 2px solid #17273D">
+<details open style="border-bottom: 1px solid #C9D5E4"><summary style="display: flex; gap: 20px; align-items: baseline; padding: 24px 0; cursor: pointer; list-style: none; font-size: 18px; font-weight: 700"><span aria-hidden="true" style="flex: none; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #1E6CA6">Q</span><span style="flex: 1 1 auto">資格がなくても大丈夫？</span><span class="faq-mark" aria-hidden="true" style="flex: none; font-size: 22px; color: #1E6CA6">＋</span></summary><p style="margin: 0; padding: 0 0 26px 42px; font-size: 15px; line-height: 1.9; color: #44566F">入社後の新任教育は合計20時間以上。研修期間中も給与が出ます。検定の費用負担などで資格取得を支援しています。</p></details>
+<details style="border-bottom: 1px solid #C9D5E4"><summary style="display: flex; gap: 20px; align-items: baseline; padding: 24px 0; cursor: pointer; list-style: none; font-size: 18px; font-weight: 700"><span aria-hidden="true" style="flex: none; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #1E6CA6">Q</span><span style="flex: 1 1 auto">島外からでも働ける？</span><span class="faq-mark" aria-hidden="true" style="flex: none; font-size: 22px; color: #1E6CA6">＋</span></summary><p style="margin: 0; padding: 0 0 26px 42px; font-size: 15px; line-height: 1.9; color: #44566F">寮・住宅補助と、引っ越し・移住の支援があります。石垣島・八重山にお住まいの方も歓迎です。</p></details>
+<details style="border-bottom: 1px solid #C9D5E4"><summary style="display: flex; gap: 20px; align-items: baseline; padding: 24px 0; cursor: pointer; list-style: none; font-size: 18px; font-weight: 700"><span aria-hidden="true" style="flex: none; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #1E6CA6">Q</span><span style="flex: 1 1 auto">女性も応募できる？</span><span class="faq-mark" aria-hidden="true" style="flex: none; font-size: 22px; color: #1E6CA6">＋</span></summary><p style="margin: 0; padding: 0 0 26px 42px; font-size: 15px; line-height: 1.9; color: #44566F">はい。女性の応募を歓迎しています。[女性スタッフの人数・更衣室などを載せるか確認]</p></details>
+<details style="border-bottom: 1px solid #C9D5E4"><summary style="display: flex; gap: 20px; align-items: baseline; padding: 24px 0; cursor: pointer; list-style: none; font-size: 18px; font-weight: 700"><span aria-hidden="true" style="flex: none; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #1E6CA6">Q</span><span style="flex: 1 1 auto">警備の経験は活かせる？</span><span class="faq-mark" aria-hidden="true" style="flex: none; font-size: 22px; color: #1E6CA6">＋</span></summary><p style="margin: 0; padding: 0 0 26px 42px; font-size: 15px; line-height: 1.9; color: #44566F">経験者・有資格者を歓迎しています。空港保安警備業務検定（2級・1級）には資格手当があります。</p></details>
+<details style="border-bottom: 1px solid #C9D5E4"><summary style="display: flex; gap: 20px; align-items: baseline; padding: 24px 0; cursor: pointer; list-style: none; font-size: 18px; font-weight: 700"><span aria-hidden="true" style="flex: none; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #1E6CA6">Q</span><span style="flex: 1 1 auto">英語は必要？</span><span class="faq-mark" aria-hidden="true" style="flex: none; font-size: 22px; color: #1E6CA6">＋</span></summary><p style="margin: 0; padding: 0 0 26px 42px; font-size: 15px; line-height: 1.9; color: #44566F">国際線・国際クルーズの検査があります。[必要な英語の程度・サポートを確認]</p></details>
+<details style="border-bottom: 1px solid #C9D5E4"><summary style="display: flex; gap: 20px; align-items: baseline; padding: 24px 0; cursor: pointer; list-style: none; font-size: 18px; font-weight: 700"><span aria-hidden="true" style="flex: none; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #1E6CA6">Q</span><span style="flex: 1 1 auto">未経験でも応募できる？</span><span class="faq-mark" aria-hidden="true" style="flex: none; font-size: 22px; color: #1E6CA6">＋</span></summary><p style="margin: 0; padding: 0 0 26px 42px; font-size: 15px; line-height: 1.9; color: #44566F">[未経験の受け入れ可否を確認。可なら「研修から始められます」と記載]</p></details>
 </div>
 </div>
 </section>
 
 <section style="padding: 110px 40px; background: #FFFFFF; color: #17273D">
 <div style="max-width: 1200px; margin: 0 auto">
-<p style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #1E6CA6">02 / TRAINING</p>
 <h2 style="margin: 0 0 16px; font-size: 40px; font-weight: 900">研修と資格</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; margin-bottom: 56px">
 <p style="flex: 1 1 380px; margin: 0; font-size: 16px; line-height: 1.9; color: #44566F">法定研修に加えて、警察OBが指導します。検査の手順は、入社後も確認を続けます。</p>
-<div style="flex: 1 1 420px; min-width: 0; perspective: 1200px"><div style="animation: floatB 9s ease-in-out infinite"><div class="zoom" style="overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 9; box-shadow: 0 40px 80px -48px rgba(14,30,58,.55)"><img src="assets/rec-training.jpg" alt="SECURITYの表示と腕時計をした手元" style="width: 100%; height: 100%; object-fit: cover; display: block"></div></div></div>
+<div style="flex: 1 1 420px; min-width: 0"><div><div class="zoom cut cut-l" style="overflow: hidden; aspect-ratio: 16 / 9"><img src="assets/rec-training.jpg" alt="SECURITYの表示と腕時計をした手元" style="width: 100%; height: 100%; object-fit: cover; display: block"></div></div></div>
 </div>
 <div style="display: flex; height: 56px; border-radius: 8px; overflow: hidden; font-size: 14px; font-weight: 700; transform-origin: left; animation: grow 1.2s cubic-bezier(.2,.7,.2,1) .3s both">
 <div style="flex: 5; display: flex; align-items: center; padding: 0 16px; background: #17273D; color: #EEF3FA; white-space: nowrap">基本教育 5時間</div>
@@ -111,9 +115,9 @@ a{color:#1E6CA6}a:hover{color:#17273D}
 </div>
 <p style="margin: 12px 0 48px; font-size: 13px; color: #5E6F86">新任教育　合計20時間以上（帯の長さは時間の比）</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 0; border-top: 2px solid #1E6CA6">
-<div style="padding: 24px 24px 0 0; animation: stepIn .5s ease-out .6s both"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #1E6CA6">STEP 1</p><p style="margin: 0 0 6px; font-size: 16px; font-weight: 700">新任教育</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">基本教育と業務別教育。研修中も給与が出ます。</p></div>
-<div style="padding: 24px 24px 0 0; animation: stepIn .5s ease-out .8s both"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #1E6CA6">STEP 2</p><p style="margin: 0 0 6px; font-size: 16px; font-weight: 700">保安検査員の教育訓練</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">国の基準に沿った教育訓練・認定と、受託先・元請の研修を受けます。</p></div>
-<div style="padding: 24px 24px 0 0; animation: stepIn .5s ease-out 1s both"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #1E6CA6">STEP 3</p><p style="margin: 0 0 6px; font-size: 16px; font-weight: 700">空港保安警備業務検定</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">2級、そして1級へ。費用の負担などで支援し、取得後は資格手当がつきます。</p></div>
+<div style="padding: 24px 24px 0 0; animation: stepIn .5s ease-out .6s both"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; line-height: 1; color: #1E6CA6">1</p><p style="margin: 0 0 6px; font-size: 16px; font-weight: 700">新任教育</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">基本教育と業務別教育。研修中も給与が出ます。</p></div>
+<div style="padding: 24px 24px 0 0; animation: stepIn .5s ease-out .8s both"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; line-height: 1; color: #1E6CA6">2</p><p style="margin: 0 0 6px; font-size: 16px; font-weight: 700">保安検査員の教育訓練</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">国の基準に沿った教育訓練・認定と、受託先・元請の研修を受けます。</p></div>
+<div style="padding: 24px 24px 0 0; animation: stepIn .5s ease-out 1s both"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; line-height: 1; color: #1E6CA6">3</p><p style="margin: 0 0 6px; font-size: 16px; font-weight: 700">空港保安警備業務検定</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">2級、そして1級へ。費用の負担などで支援し、取得後は資格手当がつきます。</p></div>
 </div>
 <p style="margin: 24px 0 0; font-size: 12px; color: #5E6F86">使う動き：帯が左から伸びる → 3つのステップが順に出る。時間数は筒井様の回答（Q16）どおり。</p>
 </div>
@@ -121,25 +125,26 @@ a{color:#1E6CA6}a:hover{color:#17273D}
 
 <section style="padding: 110px 40px; background: #F3F6FA; color: #17273D">
 <div style="max-width: 1200px; margin: 0 auto">
-<p style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #1E6CA6">03 / BENEFITS</p>
 <h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900">待遇・制度</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px">
-<div style="animation: floatA 7s ease-in-out -0.0s infinite"><div class="edge" style="display: flex; gap: 14px; align-items: center; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; font-size: 16px; font-weight: 700; box-shadow: 0 24px 50px -36px rgba(14,30,58,.45)"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4FA3D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">✓</span>交通費支給</div></div>
-<div style="animation: floatA 7s ease-in-out -0.9s infinite"><div class="edge" style="display: flex; gap: 14px; align-items: center; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; font-size: 16px; font-weight: 700; box-shadow: 0 24px 50px -36px rgba(14,30,58,.45)"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4FA3D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">✓</span>制服貸与</div></div>
-<div style="animation: floatA 7s ease-in-out -1.8s infinite"><div class="edge" style="display: flex; gap: 14px; align-items: center; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; font-size: 16px; font-weight: 700; box-shadow: 0 24px 50px -36px rgba(14,30,58,.45)"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4FA3D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">✓</span>研修期間中も給与支給</div></div>
-<div style="animation: floatA 7s ease-in-out -2.7s infinite"><div class="edge" style="display: flex; gap: 14px; align-items: center; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; font-size: 16px; font-weight: 700; box-shadow: 0 24px 50px -36px rgba(14,30,58,.45)"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4FA3D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">✓</span>昇給あり</div></div>
-<div style="animation: floatA 7s ease-in-out -3.6s infinite"><div class="edge" style="display: flex; gap: 14px; align-items: center; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; font-size: 16px; font-weight: 700; box-shadow: 0 24px 50px -36px rgba(14,30,58,.45)"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4FA3D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">✓</span>資格取得支援（検定費用の負担など）</div></div>
-<div style="animation: floatA 7s ease-in-out -4.5s infinite"><div class="edge" style="display: flex; gap: 14px; align-items: center; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; font-size: 16px; font-weight: 700; box-shadow: 0 24px 50px -36px rgba(14,30,58,.45)"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4FA3D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">✓</span>資格手当（空港保安警備業務検定 2級・1級）</div></div>
-<div style="animation: floatA 7s ease-in-out -5.4s infinite"><div class="edge" style="display: flex; gap: 14px; align-items: center; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; font-size: 16px; font-weight: 700; box-shadow: 0 24px 50px -36px rgba(14,30,58,.45)"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4FA3D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">✓</span>寮・住宅補助</div></div>
-<div style="animation: floatA 7s ease-in-out -6.3s infinite"><div class="edge" style="display: flex; gap: 14px; align-items: center; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; font-size: 16px; font-weight: 700; box-shadow: 0 24px 50px -36px rgba(14,30,58,.45)"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4FA3D9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px">✓</span>引っ越し・移住の支援</div></div>
-</div>
+<div class="frame cut cut-l"><div class="in cut tick cut-pad" style="background: #FFFFFF; padding: 48px 56px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 2px solid #17273D"><p style="margin: 0; font-size: 18px; font-weight: 900">待遇の確認表</p><p style="margin: 0; font-size: 13px; color: #5E6F86">全8項目</p></div>
+<ul class="chk" style="margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 56px">
+<li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span>交通費支給</li>
+<li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span>制服貸与</li>
+<li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span>研修期間中も給与支給</li>
+<li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span>昇給あり</li>
+<li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span>資格取得支援（検定費用の負担など）</li>
+<li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span>資格手当（空港保安警備業務検定 2級・1級）</li>
+<li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span>寮・住宅補助</li>
+<li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span>引っ越し・移住の支援</li>
+</ul>
+</div></div>
 <p style="margin: 24px 0 0; font-size: 12px; color: #5E6F86">8項目とも筒井様の回答（Q36）どおり。金額・条件はTodo 7の募集要項を受け取ってから追記。</p>
 </div>
 </section>
 
 <section style="padding: 110px 40px; background: #FFFFFF; color: #17273D">
 <div style="max-width: 1200px; margin: 0 auto">
-<p style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #1E6CA6">04 / A DAY</p>
 <h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900">保安検査員の1日</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 0; border-top: 2px solid #1E6CA6">
 <div style="padding: 24px 20px 0 0"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #1E6CA6">[時刻]</p><p style="margin: 0; font-size: 15px; line-height: 1.7">出勤・朝の打ち合わせ</p></div>
@@ -153,47 +158,44 @@ a{color:#1E6CA6}a:hover{color:#17273D}
 
 <section style="padding: 110px 40px; background: #F3F6FA; color: #17273D">
 <div style="max-width: 1200px; margin: 0 auto">
-<p style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #1E6CA6">05 / PEOPLE</p>
 <h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900">先輩の声</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 24px">
-<div class="edge" style="background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(14,30,58,.5)"><div class="zoom" style="overflow: hidden; aspect-ratio: 4 / 3"><img src="assets/rec-back.jpg" alt="SECURITYと書かれたシャツの警備員の後ろ姿" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="padding: 24px"><p style="margin: 0 0 8px; font-weight: 700">保安検査員［入社年］</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">[入社した理由・やりがいを1〜2文]</p></div></div>
-<div class="edge" style="background: #FFFFFF; border: 1px solid #DDE4EE; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(14,30,58,.5)"><div class="zoom" style="overflow: hidden; aspect-ratio: 4 / 3"><img src="assets/rec-monitor.jpg" alt="モニターに向かう制服のスタッフ" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="padding: 24px"><p style="margin: 0 0 8px; font-weight: 700">内勤スタッフ［入社年］</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">[入社した理由・やりがいを1〜2文]</p></div></div>
+<div class="people" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div class="pp" style="flex: 1.25 1 420px; min-width: 0"><div class="zoom cut" style="overflow: hidden; aspect-ratio: 4 / 3"><img src="assets/rec-back.jpg" alt="SECURITYと書かれたシャツの警備員の後ろ姿" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="cut cut-s" style="position: relative; z-index: 1; margin: -56px 0 0 32px; padding: 24px 28px; background: #FFFFFF; border-left: 3px solid #F5B700"><p style="margin: 0 0 8px; font-weight: 700">保安検査員［入社年］</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">[入社した理由・やりがいを1〜2文]</p></div></div>
+<div class="pp" style="flex: 1 1 340px; margin-top: 120px; min-width: 0"><div class="zoom cut" style="overflow: hidden; aspect-ratio: 4 / 3"><img src="assets/rec-monitor.jpg" alt="モニターに向かう制服のスタッフ" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="cut cut-s" style="position: relative; z-index: 1; margin: -56px 0 0 32px; padding: 24px 28px; background: #FFFFFF; border-left: 3px solid #F5B700"><p style="margin: 0 0 8px; font-weight: 700">内勤スタッフ［入社年］</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">[入社した理由・やりがいを1〜2文]</p></div></div>
 </div>
-<p style="margin: 24px 0 0; font-size: 12px; color: #5E6F86">使う動き：05 ロックオン（写真に触れると四隅の枠が寄る）。写真は仮素材。公開時は実際のスタッフ（顔が分からないもの中心：Q58）に差し替え。制限区域・検査機器・検査手順が分かる写真は使わない（Q81）。</p>
+<p style="margin: 24px 0 0; font-size: 12px; color: #5E6F86">2枚を上下にずらして置き、声の欄を写真に重ねる。写真は仮素材。公開時は実際のスタッフ（顔が分からないもの中心：Q58）に差し替え。制限区域・検査機器・検査手順が分かる写真は使わない（Q81）。</p>
 </div>
 </section>
 
 <section style="padding: 110px 40px; background: #FFFFFF; color: #17273D">
 <div style="max-width: 1200px; margin: 0 auto">
-<p id="jobs" style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #1E6CA6">06 / JOBS</p>
-<h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900">募集要項</h2>
+<h2 id="jobs" style="margin: 0 0 40px; font-size: 40px; font-weight: 900">募集要項</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 24px">
-<div class="edge" style="padding: 32px; border: 1px solid #1E6CA6; border-radius: 12px; background: #FFFFFF; animation: floatA 9s ease-in-out infinite">
+<div class="frame cut"><div class="in cut tick" style="height: 100%; box-sizing: border-box; padding: 40px 36px 36px; background: #FFFFFF">
 <h3 style="margin: 0 0 20px; font-size: 22px">空港・港の保安検査員（正社員）</h3>
 <div style="display: grid; grid-template-columns: 100px 1fr; gap: 12px 16px; font-size: 14px; line-height: 1.7"><span style="color: #5E6F86">勤務地</span><span>石垣空港（南ぬ島 石垣空港）・石垣港</span><span style="color: #5E6F86">仕事内容</span><span>旅客の手荷物・身体の検査、国際クルーズ・フェリーの乗船前の検査、預け荷物の検査、制限区域の出入管理・立入検査、駐機中の航空機の監視</span><span style="color: #5E6F86">歓迎</span><span>警備の経験者・有資格者／石垣島・八重山にお住まいの方／女性</span><span style="color: #5E6F86">給与</span><span>[Todo 7で受領予定]</span><span style="color: #5E6F86">勤務時間</span><span>[Todo 7で受領予定]</span><span style="color: #5E6F86">休日</span><span>[Todo 7で受領予定]</span><span style="color: #5E6F86">試用期間</span><span>[Todo 7で受領予定]</span></div>
-</div>
-<div class="edge" style="padding: 32px; border: 1px solid #1E6CA6; border-radius: 12px; background: #FFFFFF; animation: floatA 9s ease-in-out -3s infinite">
+</div></div>
+<div class="frame cut"><div class="in cut tick" style="height: 100%; box-sizing: border-box; padding: 40px 36px 36px; background: #FFFFFF">
 <h3 style="margin: 0 0 20px; font-size: 22px">内勤スタッフ（正社員）</h3>
 <div style="display: grid; grid-template-columns: 100px 1fr; gap: 12px 16px; font-size: 14px; line-height: 1.7"><span style="color: #5E6F86">職種</span><span>事務・管制・営業</span><span style="color: #5E6F86">勤務地</span><span>[石垣・奈良・大阪のどこか確認]</span><span style="color: #5E6F86">仕事内容</span><span>[職種ごとの内容を確認]</span><span style="color: #5E6F86">給与</span><span>[Todo 7で受領予定]</span><span style="color: #5E6F86">勤務時間</span><span>[Todo 7で受領予定]</span><span style="color: #5E6F86">休日</span><span>[Todo 7で受領予定]</span><span style="color: #5E6F86">試用期間</span><span>[Todo 7で受領予定]</span></div>
-</div>
-<div class="edge" style="padding: 32px; border: 1px solid #1E6CA6; border-radius: 12px; background: #FFFFFF; animation: floatA 9s ease-in-out -6s infinite">
+</div></div>
+<div class="frame cut"><div class="in cut tick" style="height: 100%; box-sizing: border-box; padding: 40px 36px 36px; background: #FFFFFF">
 <h3 style="margin: 0 0 20px; font-size: 22px">保安検査員（アルバイト）</h3>
 <div style="display: grid; grid-template-columns: 100px 1fr; gap: 12px 16px; font-size: 14px; line-height: 1.7"><span style="color: #5E6F86">勤務地</span><span>石垣空港・石垣港 [確認]</span><span style="color: #5E6F86">仕事内容</span><span>[正社員との違いを確認]</span><span style="color: #5E6F86">時給</span><span>[確認]</span><span style="color: #5E6F86">勤務日数</span><span>[確認]</span><span style="color: #5E6F86">勤務時間</span><span>[確認]</span><span style="color: #5E6F86">資格</span><span>[確認]</span></div>
+</div></div>
 </div>
-</div>
-<p style="margin: 24px 0 0; font-size: 12px; color: #5E6F86">使う動き：07 境界線（枠が描かれてから要項が出る）。アルバイト枠は太田様の回答による。筒井様の回答（Q33）は正社員のみのため、募集の有無を公開前に確認。</p>
+<p style="margin: 24px 0 0; font-size: 12px; color: #5E6F86">アルバイト枠は太田様の回答による。筒井様の回答（Q33）は正社員のみのため、募集の有無を公開前に確認。</p>
 </div>
 </section>
 
 <section id="apply" style="padding: 120px 40px; background: #111E30">
 <div style="max-width: 760px; margin: 0 auto">
-<p style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #4FA3D9; letter-spacing: .2em">07 / APPLY</p>
 <h2 style="margin: 0 0 16px; font-size: 40px; font-weight: 900">まずは話を聞いてみる</h2>
 <p style="margin: 0 0 32px; font-size: 15px; line-height: 1.8; color: #C8D4E3">フォーム・電話・InstagramのDM・メールで受け付けています。</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; margin-bottom: 40px">
-<a href="tel:08066323188" style="padding: 18px 20px; background: #1F3350; border: 1px solid #46618A; border-radius: 10px; color: #EEF3FA; text-decoration: none"><span style="display: block; font-size: 12px; color: #A3B4CB">電話（採用）</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">080-6632-3188</span></a>
-<div style="padding: 18px 20px; background: #1F3350; border: 1px solid #46618A; border-radius: 10px"><span style="display: block; font-size: 12px; color: #A3B4CB">Instagram DM</span><span style="font-size: 15px">[アカウント名を確認]</span></div>
-<div style="padding: 18px 20px; background: #1F3350; border: 1px solid #46618A; border-radius: 10px"><span style="display: block; font-size: 12px; color: #A3B4CB">メール</span><span style="font-size: 15px">[採用用アドレスを確認]</span></div>
+<a href="tel:08066323188" style="padding: 18px 20px; background: #1F3350; border-left: 3px solid #F5B700; color: #EEF3FA; text-decoration: none"><span style="display: block; font-size: 12px; color: #A3B4CB">電話（採用）</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">080-6632-3188</span></a>
+<div style="padding: 18px 20px; background: #1F3350; border-left: 3px solid #F5B700"><span style="display: block; font-size: 12px; color: #A3B4CB">Instagram DM</span><span style="font-size: 15px">[アカウント名を確認]</span></div>
+<div style="padding: 18px 20px; background: #1F3350; border-left: 3px solid #F5B700"><span style="display: block; font-size: 12px; color: #A3B4CB">メール</span><span style="font-size: 15px">[採用用アドレスを確認]</span></div>
 </div>
 <form style="display: flex; flex-direction: column; gap: 20px">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">お名前<input type="text" style="height: 48px; padding: 0 16px; background: #1F3350; border: 1px solid #46618A; border-radius: 8px; color: #EEF3FA; font-size: 16px"></label>
@@ -483,12 +485,12 @@ frame(now, still) {
   const tr = 'display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) ';
   const mk = (text, start) => Array.from(text).map((c, i) => ({ c: c, style: tr + (start + i * 0.045).toFixed(3) + 's both' }));
   const C = [
-    { code: 'STANDBY', en: 'READY', label: 'ゲートの手前', body: '光が通路を進み、4つの確認を通り抜けていきます。' },
-    { code: 'CHECKPOINT 01', en: 'SCAN', label: '検査する', body: '旅客の手荷物・身体を検査します。' },
-    { code: 'CHECKPOINT 02', en: 'PASS', label: '通す', body: '制限区域に出入りする人を確かめます。' },
-    { code: 'CHECKPOINT 03', en: 'WATCH', label: '見守る', body: '駐機中の航空機を警戒し、見守ります。' },
-    { code: 'CHECKPOINT 04', en: 'GUARD', label: '守る', body: '預け荷物と、港の乗船前の検査を担います。' },
-    { code: 'FINAL GATE', en: 'CLEARED', label: 'ゲートの内側へ', body: 'この4つを毎日ひとつずつ。それが私たちの仕事です。' }
+    { code: '待機', en: '準備', label: 'ゲートの手前', body: '光が通路を進み、4つの確認を通り抜けていきます。' },
+    { code: '確認 1／4', en: '検査', label: '検査する', body: '旅客の手荷物・身体を検査します。' },
+    { code: '確認 2／4', en: '出入管理', label: '通す', body: '制限区域に出入りする人を確かめます。' },
+    { code: '確認 3／4', en: '監視', label: '見守る', body: '駐機中の航空機を警戒し、見守ります。' },
+    { code: '確認 4／4', en: '検査', label: '守る', body: '預け荷物と、港の乗船前の検査を担います。' },
+    { code: 'ゲート', en: '通過', label: 'ゲートの内側へ', body: 'この4つを毎日ひとつずつ。それが私たちの仕事です。' }
   ];
   const c = st.reduce ? C[1] : C[Math.max(-1, Math.min(4, st.act)) + 1];
   const steps = [0, 1, 2, 3, 4].map((i) => ({ style: 'flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: ' + (st.act === i ? '#F5B700' : st.act > i ? '#8FBFE3' : 'rgba(143,191,227,.22)') }));
