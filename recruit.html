@@ -41,23 +41,35 @@ a{color:#1E6CA6}a:hover{color:#17273D}
 .frame{position:relative;padding:1px;background:linear-gradient(135deg,#8FBFE3 0%,#C9D5E4 30%,#C9D5E4 70%,#1E6CA6 100%)}
 .frame>.in{--c:25px}
 .frame.cut-l>.in{--c:43px}
-.tick{position:relative}
-.tick::before,.tick::after{content:"";position:absolute;width:18px;height:18px;pointer-events:none;z-index:3}
-.tick::before{right:12px;top:12px;border-top:2px solid #4FA3D9;border-right:2px solid #4FA3D9}
-.tick::after{left:12px;bottom:12px;border-bottom:2px solid #4FA3D9;border-left:2px solid #4FA3D9}
 .nw{white-space:nowrap}
 body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
 .f-tr{--c:48px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%)}
 .f-s{--c:16px}
 .f-lean{clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
-.f-para{--s:64px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
-.f-step{--c:28px;clip-path:polygon(0 0,100% 0,100% calc(100% - 2 * var(--c)),calc(100% - var(--c)) calc(100% - 2 * var(--c)),calc(100% - var(--c)) calc(100% - var(--c)),calc(100% - 2 * var(--c)) calc(100% - var(--c)),calc(100% - 2 * var(--c)) 100%,0 100%)}
-.brk{position:relative;padding:12px}
-.brk::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;--k:#4FA3D9;background:linear-gradient(var(--k),var(--k)) 0 0/30px 2px,linear-gradient(var(--k),var(--k)) 0 0/2px 30px,linear-gradient(var(--k),var(--k)) 100% 0/30px 2px,linear-gradient(var(--k),var(--k)) 100% 0/2px 30px,linear-gradient(var(--k),var(--k)) 0 100%/30px 2px,linear-gradient(var(--k),var(--k)) 0 100%/2px 30px,linear-gradient(var(--k),var(--k)) 100% 100%/30px 2px,linear-gradient(var(--k),var(--k)) 100% 100%/2px 30px;background-repeat:no-repeat}
 .faq summary::-webkit-details-marker{display:none}
 .faq details[open] .faq-mark{transform:rotate(45deg)}
 .faq-mark{transition:transform .3s}
+.br{display:grid;grid-template-columns:minmax(5vw,1fr) minmax(0,600px) minmax(0,600px) minmax(5vw,1fr);align-items:center}
+.br>.t{grid-column:2;grid-row:1;padding:0 64px 0 0}
+.br>.m{grid-column:3/5;grid-row:1}
+.br.bl>.m{grid-column:1/3}
+.br.bl>.t{grid-column:3;padding:0 0 0 64px}
+.vo{display:grid;grid-template-columns:1.3fr 1fr;column-gap:48px;align-items:start}
+.vo>.a{margin-right:0}
+.vo>.b{margin-top:140px}
+.job{background:#FFFFFF;border:1px solid #D5DDE8}
+.ap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.ap-in{width:100%;box-sizing:border-box;height:48px;padding:0 2px;background:transparent;border:0;border-bottom:1px solid #8D9DB3;border-radius:0;color:#0E1E3A;font-size:16px;font-family:'Noto Sans JP',sans-serif;outline:none;transition:border-color .2s}
+.ap-in:focus{border-bottom:2px solid #0E1E3A}
+textarea.ap-in{height:96px;padding-top:10px;resize:vertical}
+.req{display:inline-block;margin-left:10px;padding:2px 7px;font-size:11px;font-weight:700;line-height:1.5;color:#0E1E3A;background:#D9E9F6;vertical-align:1px}
+.ap-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-top:1px solid #C9D3E0;color:#17273D;text-decoration:none}
+.ap-send{display:flex;justify-content:space-between;align-items:center;width:100%;height:64px;padding:0 28px;margin-top:12px;background:#0E1E3A;color:#FFFFFF;border:0;border-radius:0;font-size:16px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:background .25s}
+.ap-send:hover{background:#1E6CA6}
+.ap-send i{font-style:normal;transition:transform .25s}
+.ap-send:hover i{transform:translateX(6px)}
+@media (max-width: 900px){.br{display:flex!important;flex-direction:column}.br>.t{padding:0 24px 32px!important;width:100%;box-sizing:border-box}.br>.m{width:100%}.vo{grid-template-columns:1fr;row-gap:40px}.vo>.b{margin-top:0}.ap{grid-template-columns:1fr;gap:48px}.ap form{padding:36px 24px 32px!important}.job{padding:32px 22px 28px!important}.job>div{grid-template-columns:76px minmax(0,1fr)!important}}
 @media (max-width: 720px){section h2{font-size:clamp(26px,7.4vw,40px)!important}.chk{columns:1!important}.pp{margin-top:0!important}.cut-pad{padding:36px 24px!important}}
 .zoom img{transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
 .zoom:hover img{transform:scale(1.07)}
@@ -112,13 +124,14 @@ h1,h2,h3{text-wrap:balance}
 </div>
 </section>
 
-<section style="padding: 110px 40px; background: #FFFFFF; color: #17273D">
-<div style="max-width: 1200px; margin: 0 auto">
-<h2 style="margin: 0 0 16px; font-size: 40px; font-weight: 900">研修と<wbr>資格</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; margin-bottom: 56px">
-<p style="flex: 1 1 380px; margin: 0; font-size: 16px; line-height: 1.9; color: #44566F">法定研修に<wbr>加えて、<wbr>警察OBが<wbr>指導します。<wbr>検査の<wbr>手順は、<wbr>入社後も<wbr>確認を<wbr>続けます。</p>
-<div style="flex: 1 1 420px; min-width: 0"><div><div class="zoom f-para" style="overflow: hidden; aspect-ratio: 16 / 9"><img src="assets/rec-training.jpg" alt="SECURITYの表示と腕時計をした手元" style="width: 100%; height: 100%; object-fit: cover; display: block"></div></div></div>
+<section style="padding: 110px 0; background: #FFFFFF; color: #17273D">
+<div class="br" style="margin-bottom: 72px">
+<div class="t"><h2 style="margin: 0 0 20px; font-size: 40px; font-weight: 900">研修と<wbr>資格</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.9; color: #44566F">法定研修に<wbr>加えて、<wbr>警察OBが<wbr>指導します。</p>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.9; color: #44566F">検査の<wbr>手順は、<wbr>入社後も<wbr>確認を<wbr>続けます。</p></div>
+<div class="m"><div class="zoom" style="overflow: hidden; height: 480px"><img src="assets/rec-training.jpg" alt="SECURITYの表示と腕時計をした手元" style="width: 100%; height: 100%; object-fit: cover; display: block"></div></div>
 </div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px">
 <div style="display: flex; height: 56px; border-radius: 8px; overflow: hidden; font-size: 14px; font-weight: 700; transform-origin: left; animation: grow 1.2s cubic-bezier(.2,.7,.2,1) .3s both">
 <div style="flex: 5; display: flex; align-items: center; padding: 0 16px; background: #17273D; color: #EEF3FA; white-space: nowrap">基本教育 5時間</div>
 <div style="flex: 15; display: flex; align-items: center; padding: 0 16px; background: #4FA3D9; color: #0E1E3A">業務別教育 15時間以上</div>
@@ -136,7 +149,7 @@ h1,h2,h3{text-wrap:balance}
 <section style="padding: 110px 40px; background: #F3F6FA; color: #17273D">
 <div style="max-width: 1200px; margin: 0 auto">
 <h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900">待遇・<wbr>制度</h2>
-<div class="brk"><div class="f-step cut-pad" style="background: #FFFFFF; padding: 48px 56px 64px">
+<div class="cut-pad" style="background: #FFFFFF; padding: 48px 56px 56px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 2px solid #17273D"><p style="margin: 0; font-size: 18px; font-weight: 900">待遇の<wbr>確認表</p><p style="margin: 0; font-size: 13px; color: #5E6F86">全8項目</p></div>
 <ul class="chk" style="margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 56px">
 <li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span>交通費支給</li>
@@ -148,7 +161,7 @@ h1,h2,h3{text-wrap:balance}
 <li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span><span class="fx"><span class="nw">寮・住宅補助</span></span></li>
 <li style="break-inside: avoid; display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px dashed #C9D5E4; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1E6CA6; display: flex; align-items: center; justify-content: center; color: #1E6CA6; font-size: 14px; line-height: 1">✓</span><span class="fx"><span class="nw">引っ越し・移住の</span><wbr>支援</span></li>
 </ul>
-</div></div>
+</div>
 <p style="margin: 24px 0 0; font-size: 12px; color: #5E6F86">8項目とも<wbr>筒井様の<wbr>回答<wbr>（Q36）<wbr>ど<wbr>おり。<wbr><span class="nw">金額・条件は</span><wbr>Todo 7の<wbr>募集要項を<wbr>受け取ってから<wbr>追記。</p>
 </div>
 </section>
@@ -166,13 +179,15 @@ h1,h2,h3{text-wrap:balance}
 </div>
 </section>
 
-<section style="padding: 110px 40px; background: #F3F6FA; color: #17273D">
-<div style="max-width: 1200px; margin: 0 auto">
+<section style="padding: 110px 0; background: #F3F6FA; color: #17273D">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px">
 <h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900">先輩の<wbr>声</h2>
-<div class="people" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-<div class="pp" style="flex: 1.25 1 420px; min-width: 0"><div class="zoom f-tr" style="overflow: hidden; aspect-ratio: 4 / 3"><img src="assets/rec-back.jpg" alt="SECURITYと書かれたシャツの警備員の後ろ姿" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="cut cut-s" style="position: relative; z-index: 1; margin: -56px 0 0 32px; padding: 24px 28px; background: #FFFFFF; border-left: 3px solid #4FA3D9"><p style="margin: 0 0 8px; font-weight: 700">保安検査員<wbr>［入社年］</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">[入社した<wbr><span class="nw">理由・やりが</span><wbr>いを<wbr>1〜2文]</p></div></div>
-<div class="pp" style="flex: 1 1 340px; margin-top: 120px; min-width: 0"><div class="zoom f-lean" style="overflow: hidden; aspect-ratio: 4 / 3"><img src="assets/rec-monitor.jpg" alt="モニターに向かう制服のスタッフ" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="cut cut-s" style="position: relative; z-index: 1; margin: -56px 0 0 32px; padding: 24px 28px; background: #FFFFFF; border-left: 3px solid #4FA3D9"><p style="margin: 0 0 8px; font-weight: 700">内勤スタッフ［入社年］</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">[入社した<wbr><span class="nw">理由・やりが</span><wbr>いを<wbr>1〜2文]</p></div></div>
 </div>
+<div class="vo" style="margin-top: 8px">
+<div class="a"><div class="zoom" style="overflow: hidden; height: 560px"><img src="assets/rec-back.jpg" alt="SECURITYと書かれたシャツの警備員の後ろ姿" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="padding-left: 5vw"><div style="position: relative; z-index: 1; margin: -64px 8% 0 0; padding: 28px 32px; background: #FFFFFF; box-shadow: 0 24px 48px -28px rgba(14,30,58,.3)"><p style="margin: 0 0 8px; font-weight: 700">保安検査員<wbr>［入社年］</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">[入社した<wbr><span class="nw">理由・やりが</span><wbr>いを<wbr>1〜2文]</p></div></div></div>
+<div class="b"><div class="zoom" style="overflow: hidden; height: 460px"><img src="assets/rec-monitor.jpg" alt="モニターに向かう制服のスタッフ" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="position: relative; z-index: 1; margin: -64px 5vw 0 8%; padding: 28px 32px; background: #FFFFFF; box-shadow: 0 24px 48px -28px rgba(14,30,58,.3)"><p style="margin: 0 0 8px; font-weight: 700">内勤スタッフ［入社年］</p><p style="margin: 0; font-size: 14px; line-height: 1.8; color: #44566F">[入社した<wbr><span class="nw">理由・やりが</span><wbr>いを<wbr>1〜2文]</p></div></div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px">
 <p style="margin: 24px 0 0; font-size: 12px; color: #5E6F86">2枚を<wbr>上下に<wbr>ずらして<wbr>置き、<wbr>声の<wbr>欄を<wbr>写真に<wbr>重ねる。<br>写真は<wbr>仮素材。<wbr>公開時は、<wbr>実際の<wbr>スタッフ<wbr>（顔が<wbr>分からない<wbr>もの<wbr><span class="nw">中心：Q58）に</span><wbr>差し替え。<br>制限区域・検査機器・検査手順が<wbr>分かる<wbr>写真は<wbr>使わない<wbr><span class="nw">（Q81）。</span></p>
 </div>
 </section>
@@ -181,40 +196,50 @@ h1,h2,h3{text-wrap:balance}
 <div style="max-width: 1200px; margin: 0 auto">
 <h2 id="jobs" style="margin: 0 0 40px; font-size: 40px; font-weight: 900">募集要項</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 24px">
-<div class="frame cut"><div class="in cut tick" style="height: 100%; box-sizing: border-box; padding: 40px 36px 36px; background: #FFFFFF">
+<div class="job" style="height: 100%; box-sizing: border-box; padding: 40px 36px 36px">
 <h3 style="margin: 0 0 20px; font-size: 22px"><span class="nw">空港・港の</span><wbr>保安検査員<wbr>（正社員）</h3>
-<div style="display: grid; grid-template-columns: 100px 1fr; gap: 12px 16px; font-size: 14px; line-height: 1.7"><span style="color: #5E6F86">勤務地</span><span>石垣空港<wbr>（南ぬ<wbr><span class="nw">島 石垣空港）・石垣港</span></span><span style="color: #5E6F86">仕事内容</span><span>旅客の<wbr><span class="nw">手荷物・身体の</span><wbr>検査、<wbr><span class="nw">国際クルーズ・フェリーの</span><wbr>乗船前の<wbr>検査、<wbr>預け荷物の<wbr>検査、<wbr>制限区域の<wbr><span class="nw">出入管理・立入検査、</span><wbr>駐機中の<wbr>航空機の<wbr>監視</span><span style="color: #5E6F86">歓迎</span><span>警備の<wbr>経験者・<wbr><span class="nw">有資格者／石垣島・八重山に</span><wbr>お住まいの<wbr><span class="nw">方／女性</span></span><span style="color: #5E6F86">給与</span><span>[Todo 7で<wbr>受領予定]</span><span style="color: #5E6F86">勤務時間</span><span>[Todo 7で<wbr>受領予定]</span><span style="color: #5E6F86">休日</span><span>[Todo 7で<wbr>受領予定]</span><span style="color: #5E6F86">試用期間</span><span>[Todo 7で<wbr>受領予定]</span></div>
-</div></div>
-<div class="frame cut"><div class="in cut tick" style="height: 100%; box-sizing: border-box; padding: 40px 36px 36px; background: #FFFFFF">
+<div style="display: grid; grid-template-columns: 100px 1fr; gap: 12px 16px; font-size: 14px; line-height: 1.7"><span style="color: #5E6F86">勤務地</span><span>石垣空港<wbr>（<span class="nw">南ぬ島 石垣空港）・石垣港</span></span><span style="color: #5E6F86">仕事内容</span><span>旅客の<wbr><span class="nw">手荷物・身体の</span><wbr>検査、<wbr><span class="nw">国際クルーズ・フェリーの</span><wbr>乗船前の<wbr>検査、<wbr>預け荷物の<wbr>検査、<wbr>制限区域の<wbr><span class="nw">出入管理・立入検査、</span><wbr>駐機中の<wbr>航空機の<wbr>監視</span><span style="color: #5E6F86">歓迎</span><span>警備の<wbr>経験者・<wbr><span class="nw">有資格者／石垣島・八重山に</span><wbr>お住まいの<wbr><span class="nw">方／女性</span></span><span style="color: #5E6F86">給与</span><span>[Todo 7で<wbr>受領予定]</span><span style="color: #5E6F86">勤務時間</span><span>[Todo 7で<wbr>受領予定]</span><span style="color: #5E6F86">休日</span><span>[Todo 7で<wbr>受領予定]</span><span style="color: #5E6F86">試用期間</span><span>[Todo 7で<wbr>受領予定]</span></div>
+</div>
+<div class="job" style="height: 100%; box-sizing: border-box; padding: 40px 36px 36px">
 <h3 style="margin: 0 0 20px; font-size: 22px">内勤スタッフ<wbr>（正社員）</h3>
 <div style="display: grid; grid-template-columns: 100px 1fr; gap: 12px 16px; font-size: 14px; line-height: 1.7"><span style="color: #5E6F86">職種</span><span><span class="nw">事務・管制・営業</span></span><span style="color: #5E6F86">勤務地</span><span><span class="nw">[石垣・奈良・</span><wbr>大阪の<wbr>どこか<wbr>確認]</span><span style="color: #5E6F86">仕事内容</span><span>[職種ごとの<wbr>内容を<wbr>確認]</span><span style="color: #5E6F86">給与</span><span>[Todo 7で<wbr>受領予定]</span><span style="color: #5E6F86">勤務時間</span><span>[Todo 7で<wbr>受領予定]</span><span style="color: #5E6F86">休日</span><span>[Todo 7で<wbr>受領予定]</span><span style="color: #5E6F86">試用期間</span><span>[Todo 7で<wbr>受領予定]</span></div>
-</div></div>
-<div class="frame cut"><div class="in cut tick" style="height: 100%; box-sizing: border-box; padding: 40px 36px 36px; background: #FFFFFF">
+</div>
+<div class="job" style="height: 100%; box-sizing: border-box; padding: 40px 36px 36px">
 <h3 style="margin: 0 0 20px; font-size: 22px">保安検査員<wbr>（アルバイト）</h3>
 <div style="display: grid; grid-template-columns: 100px 1fr; gap: 12px 16px; font-size: 14px; line-height: 1.7"><span style="color: #5E6F86">勤務地</span><span><span class="nw">石垣空港・石垣港 </span><wbr>[確認]</span><span style="color: #5E6F86">仕事内容</span><span>[正社員との<wbr>違いを<wbr>確認]</span><span style="color: #5E6F86">時給</span><span>[確認]</span><span style="color: #5E6F86">勤務日数</span><span>[確認]</span><span style="color: #5E6F86">勤務時間</span><span>[確認]</span><span style="color: #5E6F86">資格</span><span>[確認]</span></div>
-</div></div>
+</div>
 </div>
 <p style="margin: 24px 0 0; font-size: 12px; color: #5E6F86">アルバイト枠は<wbr>太田様の<wbr>回答に<wbr>よる。<wbr>筒井様の<wbr>回答<wbr><span class="nw">（Q33）は</span><wbr>正社員のみの<wbr>ため、<wbr>募集の<wbr>有無を<wbr>公開前に<wbr>確認。</p>
 </div>
 </section>
 
-<section id="apply" style="padding: 120px 40px; background: #111E30">
-<div style="max-width: 760px; margin: 0 auto">
-<h2 style="margin: 0 0 16px; font-size: 40px; font-weight: 900">まずは<wbr>話を<wbr>聞いてみる</h2>
-<p style="margin: 0 0 32px; font-size: 15px; line-height: 1.8; color: #C8D4E3">フォーム・電話・Instagramの<wbr>DM・<wbr>メールで<wbr>受け付けています。</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; margin-bottom: 40px">
-<a href="tel:08066323188" style="padding: 18px 20px; background: #1F3350; border-left: 3px solid #4FA3D9; color: #EEF3FA; text-decoration: none"><span style="display: block; font-size: 12px; color: #A3B4CB">電話<wbr>（採用）</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">080-6632-3188</span></a>
-<div style="padding: 18px 20px; background: #1F3350; border-left: 3px solid #4FA3D9"><span style="display: block; font-size: 12px; color: #A3B4CB">Instagram DM</span><span style="font-size: 15px">[アカウント名を<wbr>確認]</span></div>
-<div style="padding: 18px 20px; background: #1F3350; border-left: 3px solid #4FA3D9"><span style="display: block; font-size: 12px; color: #A3B4CB">メール</span><span style="font-size: 15px">[採用用アドレスを<wbr>確認]</span></div>
+<section id="apply" style="padding: 130px 5% 140px; background: #EEF2F7; color: #17273D">
+<div class="ap" style="max-width: 1200px; margin: 0 auto">
+<div>
+<h2 style="margin: 0; font-size: clamp(34px, 4vw, 56px); line-height: 1.35; font-weight: 900">まずは、<br>話を<wbr>聞いてみる。</h2>
+<p style="margin: 28px 0 0; font-size: 16px; line-height: 1.9; color: #44566F">応募するかどうかは、<wbr>その<wbr>あとで<wbr>大丈夫です。</p>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.9; color: #44566F">仕事の<wbr>中身や<wbr>働き方など、<wbr>気に<wbr>なる<wbr>ことを<wbr>聞いてください。</p>
+<div style="margin-top: 48px">
+<p style="margin: 0; font-size: 13px; color: #5E6F86">電話<wbr>（採用）</p>
+<a href="tel:08066323188" style="display: inline-block; margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 3.6vw, 48px); font-weight: 700; letter-spacing: .01em; color: #0E1E3A; text-decoration: none">080-6632-3188</a>
+<p style="margin: 6px 0 0; font-size: 13px; color: #5E6F86">受付時間<wbr>［確認］</p>
 </div>
-<form style="display: flex; flex-direction: column; gap: 20px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">お名前<input type="text" style="height: 48px; padding: 0 16px; background: #1F3350; border: 1px solid #46618A; border-radius: 8px; color: #EEF3FA; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span class="fx">電話番号または<wbr>メール</span><input type="text" style="height: 48px; padding: 0 16px; background: #1F3350; border: 1px solid #46618A; border-radius: 8px; color: #EEF3FA; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span class="fx">希望の<wbr>職種</span><select style="height: 48px; padding: 0 16px; background: #1F3350; border: 1px solid #46618A; border-radius: 8px; color: #EEF3FA; font-size: 16px"><option>空港・港の保安検査員</option><option>内勤（事務・管制・営業）</option><option>保安検査員（アルバイト）</option><option>まだ決めていない</option></select></label>
-<button type="button" style="height: 56px; margin-top: 8px; background: #4FA3D9; color: #17273D; border: none; border-radius: 999px; font-size: 16px; font-weight: 700; font-family: 'Noto Sans JP', sans-serif">送信する</button>
+<div style="margin-top: 40px; border-bottom: 1px solid #C9D3E0">
+<div class="ap-row"><span style="font-size: 14px; font-weight: 700">Instagram DM</span><span style="font-size: 14px; color: #44566F">[アカウント名を<wbr>確認]</span></div>
+<div class="ap-row"><span style="font-size: 14px; font-weight: 700">メール</span><span style="font-size: 14px; color: #44566F">[採用用アドレスを<wbr>確認]</span></div>
+</div>
+</div>
+<form style="padding: 48px 48px 44px; background: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 15px; font-weight: 700">フォームで<wbr>問い合わせる</p>
+<label style="display: block; font-size: 14px; font-weight: 700">お名前<span class="req">必須</span><input type="text" class="ap-in" autocomplete="name"></label>
+<label style="display: block; font-size: 14px; font-weight: 700">電話番号または<wbr>メール<span class="req">必須</span><input type="text" class="ap-in"></label>
+<label style="display: block; font-size: 14px; font-weight: 700">気に<wbr>なる<wbr>仕事<select class="ap-in"><option>空港・港の保安検査員</option><option>内勤（事務・管制・営業）</option><option>保安検査員（アルバイト）</option><option>まだ決めていない</option></select></label>
+<label style="display: block; font-size: 14px; font-weight: 700">聞いてみたい<wbr>こと<wbr>（任意）<textarea class="ap-in"></textarea></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.7; color: #44566F"><input type="checkbox" style="margin: 4px 0 0; width: 16px; height: 16px; accent-color: #0E1E3A"><span>個人情報の<wbr>取り扱いに<wbr>同意する<wbr>［ページを<wbr>用意］</span></label>
+<button type="button" class="ap-send"><span>送信する</span><i aria-hidden="true">→</i></button>
 </form>
-<p style="margin: 24px 0 0; font-size: 12px; color: #A3B4CB">使う<wbr>動き：02 ゲート通過<wbr>（送信ボタン）<wbr>→ 08 確認済み<wbr>（送信完了の<wbr><span class="nw">画面）。</span><br>電話番号は<wbr>筒井様の<wbr>回答<wbr><span class="nw">（Q38）。</span><br>太田様の<wbr>回答と<wbr>異なり、<wbr>用途別に<wbr>分ける<wbr>方針<wbr><span class="nw">（Q43）の</span><wbr>ため公開前に<wbr>確認。</p>
 </div>
+<p style="max-width: 1200px; margin: 48px auto 0; font-size: 12px; color: #5E6F86">使う<wbr>動き：02 ゲート通過<wbr>（送信ボタン）<wbr>→ 08 確認済み<wbr>（送信完了の<wbr><span class="nw">画面）。</span><br>電話番号は<wbr>筒井様の<wbr>回答<wbr><span class="nw">（Q38）。</span><br>太田様の<wbr>回答と<wbr>異なり、<wbr>用途別に<wbr>分ける<wbr>方針<wbr><span class="nw">（Q43）の</span><wbr>ため公開前に<wbr>確認。</p>
 </section>
 
 </div>
@@ -527,6 +552,7 @@ if (hero) { hero.addEventListener('pointermove', c.h.stageMove); hero.addEventLi
 c.componentDidMount();
 })();
 document.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); alert('確認用のページのため、送信はされません。'); }); });
+document.querySelectorAll('form button').forEach(function (b) { b.addEventListener('click', function () { alert('確認用のページのため、送信はされません。'); }); });
 </script>
 </body>
 </html>
