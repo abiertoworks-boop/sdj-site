@@ -138,6 +138,43 @@ dl dt{white-space:nowrap}
 .note-sp{left:5%!important;right:5%!important;bottom:150px!important}
 .hero-copy{top:180px!important}
 }
+.film{position:relative;background:transparent}
+.film-stage{position:relative;height:940px;overflow:hidden;background:#060D18;color:#FFFFFF;clip-path:polygon(0 0,100% 0,100% calc(100% - 150px),0 100%)}
+.film-on .film-stage{position:sticky;top:0;height:calc(100vh + 150px);min-height:760px}
+.film-cam{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 40%;overflow:hidden}
+.film-floor{display:none}
+.film-on .film-floor{display:block;position:absolute;left:-60%;right:-60%;top:55%;height:110%;transform:rotateX(78deg);transform-origin:50% 0;background-image:linear-gradient(rgba(143,191,227,.26) 1px,transparent 1px),linear-gradient(90deg,rgba(143,191,227,.26) 1px,transparent 1px);background-size:96px 96px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
+.film-ring{position:absolute;inset:0;transform-style:preserve-3d}
+.film-panel{position:absolute;inset:0;overflow:hidden;background:#060D18;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.film-p,.fcx,.film-dots{display:none}
+.film-on .film-p,.film-on .fcx{display:block}
+.film-in{position:absolute;inset:0;transform:scale(1.04);animation:heroZoom 16s cubic-bezier(.16,1,.3,1) .6s both}
+.film-on .film-in{animation:none}
+.film-in img,.film-in canvas{width:100%;height:100%;display:block;object-fit:cover}
+.film-shade{position:absolute;inset:0;background:#060D18;opacity:0;pointer-events:none}
+.fc{position:absolute;left:0;right:0;top:0;height:940px;z-index:4;pointer-events:none}
+.fc a{pointer-events:auto}
+.film-on .fc{height:100vh;min-height:610px;transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.film-on .fc:not(.is-on){opacity:0;transform:translateY(-28px)}
+.film-on .fc:not(.is-on) a{pointer-events:none}
+.fc-body{position:absolute;left:5%;right:5%;bottom:12vh;max-width:920px}
+.fc-no{margin:0 0 18px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;letter-spacing:.2em;color:#8FBFE3}
+.fc-t{margin:0;font-size:clamp(32px,5.6vw,88px);line-height:1.18;font-weight:900;text-wrap:balance}
+.fc .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.fc .ln>span{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.fc .ln+.ln>span{transition-delay:.09s}
+.fc.is-on .ln>span{transform:none}
+.fc-lead{opacity:0;transform:translateY(16px);transition:opacity .7s ease .28s,transform .9s cubic-bezier(.16,1,.3,1) .28s}
+.fc.is-on .fc-lead{opacity:1;transform:none}
+.fc-p{margin:24px 0 0;max-width:34em;font-size:clamp(15px,1.2vw,18px);line-height:1.9;color:#DCE5F1}
+.fc-link{display:inline-flex;gap:12px;align-items:center;margin-top:26px;padding-bottom:4px;border-bottom:1px solid rgba(220,229,241,.6);color:#FFFFFF;font-size:15px;font-weight:700;text-decoration:none}
+.fc-btn{display:inline-flex;gap:14px;align-items:center;margin-top:30px;min-height:60px;padding:0 32px;background:#4FA3D9;color:#06101E;font-size:16px;font-weight:700;text-decoration:none}
+.fc-no,.fc-t{text-shadow:0 2px 24px rgba(6,14,26,.55)}
+.film-on .film-dots{display:flex;position:absolute;right:28px;top:50vh;z-index:6;flex-direction:column;gap:10px;transform:translateY(-50%)}
+.film-dots i{display:block;width:3px;height:20px;background:rgba(220,229,241,.32);transition:height .4s ease,background .4s ease}
+.film-dots i.on{height:44px;background:#4FA3D9}
+@media (max-width: 720px){.fc-body{bottom:14vh}.film-on .film-dots{right:12px}.fc-btn{min-height:54px}}
+@media (prefers-reduced-motion: reduce){.fc .ln>span,.fc-lead{transform:none;opacity:1}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -145,18 +182,101 @@ dl dt{white-space:nowrap}
 <div id="page-root" class="" style="position: relative; overflow: clip; background: #FFFFFF; color: #0E1E3A; font-family: 'Noto Sans JP', sans-serif">
 <div class="jp">
 
-<section id="top" style="position: relative; height: 940px; overflow: hidden; background: #0A1422; color: #FFFFFF; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 150px), 0 100%)">
-<video id="hero-video" src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: heroZoom 16s cubic-bezier(.16,1,.3,1) .6s both"></video>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,15,27,.94) 0%, rgba(7,15,27,.74) 42%, rgba(7,15,27,.2) 76%, rgba(7,15,27,.45) 100%)"></div>
+<section id="top" class="film">
+<div class="film-stage">
+<div class="film-cam" aria-hidden="true">
+<div class="film-floor"></div>
+<div class="film-ring">
+<div class="film-panel"><div class="film-in"><img src="assets/film-open.jpg" alt="SDJのジャケットを着たスタッフ3人が話している様子" style="object-position: 50% 30%"></div><div class="film-shade"></div></div>
+<div class="film-panel film-p"><div class="film-in"><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel film-p"><div class="film-in"><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel film-p"><div class="film-in"><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel film-p"><div class="film-in"><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel film-p"><div class="film-in"><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel film-p"><div class="film-in"><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,15,27,.84) 0%, rgba(7,15,27,.52) 42%, rgba(7,15,27,.08) 72%, rgba(7,15,27,.28) 100%)"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,15,27,.6) 0%, rgba(7,15,27,0) 22%, rgba(7,15,27,0) 64%, rgba(7,15,27,.9) 100%)"></div>
 <div aria-hidden="true" class="grid-bg" style="position: absolute; inset: 0; opacity: .8"></div>
+
+<div class="fc is-on" data-s="0">
 <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden"><div class="beam"></div><div class="beam" style="animation-delay: 4.5s; width: 12%"></div></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 102%; height: 140px; background: linear-gradient(180deg, rgba(79,163,217,0), rgba(79,163,217,.16) 85%, rgba(143,191,227,.9) 100%); opacity: 0; animation: scanDown 7s cubic-bezier(.45,0,.2,1) 1.4s infinite"></div>
-
 <div aria-hidden="true" class="hud-frame" style="position: absolute; inset: 120px 40px 190px; pointer-events: none">
 <div style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-left: 2px solid #8FBFE3; border-top: 2px solid #8FBFE3; transform-origin: 0 0; animation: cornerIn .8s cubic-bezier(.16,1,.3,1) 1s both"></div>
 <div style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; border-right: 2px solid #8FBFE3; border-top: 2px solid #8FBFE3; transform-origin: 100% 0; animation: cornerIn .8s cubic-bezier(.16,1,.3,1) 1.08s both"></div>
 <p style="position: absolute; right: 64px; top: 8px; margin: 0; display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; background: rgba(6,14,26,.6); border: 1px solid rgba(143,191,227,.35); font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .28em; color: #FFFFFF; text-shadow: 0 1px 6px rgba(6,14,26,.9)"><span class="dot"></span>MONITORING</p>
+</div>
+<div class="hero-copy" style="position: absolute; left: 5%; right: 5%; top: 214px; z-index: 4">
+<h1 aria-label="ひとつ上の安心を　一歩先行く安心を" style="margin: 0; font-size: clamp(36px, 7.6vw, 118px); line-height: 1.16; font-weight: 900; letter-spacing: .01em">
+<span aria-hidden="true" style="display: block; white-space: nowrap"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.150s both">ひ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.195s both">と</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.240s both">つ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.285s both">上</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.330s both">の</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.375s both">安</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.420s both">心</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.465s both">を</span></span>
+<span aria-hidden="true" style="display: block; white-space: nowrap; padding-left: .5em"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.510s both">一</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.555s both">歩</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.600s both">先</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.645s both">行</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.690s both">く</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.735s both">安</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.780s both">心</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.825s both">を</span></span>
+</h1>
+<p class="sub-en" style="margin: 30px 0 0; display: flex; align-items: center; gap: 18px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(14px, 1.3vw, 19px); font-weight: 700; letter-spacing: .42em; color: #BFE0F7; text-shadow: 0 1px 8px rgba(6,14,26,.9); animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2s both">ONE LEVEL OF SECURITY<span class="tag-line" aria-hidden="true" style="flex: 0 0 72px; height: 1px; background: #8FBFE3"></span></p>
+<p style="margin: 32px 0 0; max-width: 30em; font-size: 17px; line-height: 2; color: #DCE5F1; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.2s both">石垣空港と<wbr>石垣港で、<wbr>旅客と<wbr>手荷物の<wbr>安全を<wbr>確かめる。<br>空と<wbr>海の<wbr>玄関口を<wbr>守る、<wbr>保安検査の<wbr>専門チームです。</p>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.4s both">
+<a href="#contact" class="btn-sheen" data-mag style="display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 34px; background: #4FA3D9; color: #06101E; font-weight: 700; font-size: 16px; border-radius: 999px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">業務の<wbr>ご相談</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
+<a href="recruit.html" data-mag style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; border: 1px solid rgba(220,229,241,.55); color: #FFFFFF; font-size: 16px; border-radius: 999px; text-decoration: none; backdrop-filter: blur(6px); transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">採用情報を<wbr>見る</span></a>
+</div>
+</div>
+<div class="brk brk-ice hide-sp hero-panel" style="position: absolute; right: 5%; top: 430px; z-index: 4; width: 300px; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.6s both">
+<div style="padding: 22px 24px; background: rgba(7,15,27,.62); backdrop-filter: blur(8px)">
+<p style="margin: 0; font-size: 12px; letter-spacing: .14em; color: #8FBFE3">業務を<wbr>行う<wbr>場所</p>
+<p style="margin: 14px 0 0; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700"><span class="dot"></span>石垣空港</p>
+<p style="margin: 10px 0 0; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700"><span class="dot" style="animation-delay: .9s"></span>石垣港</p>
+<p style="margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(143,191,227,.3); font-size: 12px; line-height: 1.7; color: #A9BBD1">空と<wbr>海、<wbr>ふたつの<wbr>玄関口で<br>保安検査を<wbr>担っています。</p>
+</div>
+</div>
+<p class="cand note-sp" style="right: 5%; bottom: 196px">差し替え候補 A｜最初の<wbr>画面の<wbr>映像<wbr>（仮素材）</p>
+</div>
+<div class="fc fcx" data-s="1">
+<div class="fc-body">
+<p class="fc-no" aria-hidden="true">01</p>
+<h2 class="fc-t"><span class="ln"><span>空と<wbr>海の<wbr>玄関口で、</span></span><span class="ln"><span>求められている<wbr>こと。</span></span></h2>
+<p class="fc-p fc-lead"><span class="nw">国際線・国際クルーズの</span><wbr>旅客を、<wbr>出発の<wbr>時刻までに<wbr>確実に<wbr>検査する。</p>
+<a href="#issue" class="fc-link fc-lead">求められている<wbr>ことを<wbr>見る<span aria-hidden="true">→</span></a>
+</div>
+</div>
+<div class="fc fcx" data-s="2">
+<div class="fc-body">
+<p class="fc-no" aria-hidden="true">02</p>
+<h2 class="fc-t"><span class="ln"><span>空と<wbr>海、</span></span><span class="ln"><span>ふたつの<wbr>玄関口を<wbr>守る。</span></span></h2>
+<p class="fc-p fc-lead">石垣空港<wbr>（南ぬ島 <span class="nw">石垣空港）と、</span><wbr>石垣港。<wbr>旅客と<wbr>手荷物が<wbr>行き交う<wbr>場所で、<wbr>保安検査を<wbr>担っています。</p>
+<a href="#service" class="fc-link fc-lead">業務を<wbr>見る<span aria-hidden="true">→</span></a>
+</div>
+</div>
+<div class="fc fcx" data-s="3">
+<div class="fc-body">
+<p class="fc-no" aria-hidden="true">03</p>
+<h2 class="fc-t"><span class="ln"><span>数字と<wbr>事実で<wbr>見る、</span></span><span class="ln"><span>SDJの<wbr>体制。</span></span></h2>
+<div class="fc-lead" style="margin-top: 26px; display: flex; flex-wrap: wrap; gap: 20px 48px"><p style="margin: 0"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4vw, 58px); font-weight: 700; line-height: 1">2025.04<span style="font-family: 'Noto Sans JP', sans-serif; font-size: .36em; margin-left: 4px"></span></span><span style="display: block; margin-top: 8px; font-size: 13px; color: #C8D4E3">空港保安の<wbr>業務を<wbr>開始</span></p><p style="margin: 0"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4vw, 58px); font-weight: 700; line-height: 1">2<span style="font-family: 'Noto Sans JP', sans-serif; font-size: .36em; margin-left: 4px"></span></span><span style="display: block; margin-top: 8px; font-size: 13px; color: #C8D4E3">業務を<wbr>行う<wbr><span class="nw">空港・港</span></span></p><p style="margin: 0"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4vw, 58px); font-weight: 700; line-height: 1">20<span style="font-family: 'Noto Sans JP', sans-serif; font-size: .36em; margin-left: 4px">時間以上</span></span><span style="display: block; margin-top: 8px; font-size: 13px; color: #C8D4E3">入社後の<wbr>新任教育</span></p></div>
+<a href="#record" class="fc-link fc-lead">体制を<wbr>見る<span aria-hidden="true">→</span></a>
+</div>
+</div>
+<div class="fc fcx" data-s="4">
+<div class="fc-body">
+<p class="fc-no" aria-hidden="true">04</p>
+<h2 class="fc-t"><span class="ln"><span>選ばれる<wbr>理由は、</span></span><span class="ln"><span>現場の<wbr>中に<wbr>ある。</span></span></h2>
+<p class="fc-p fc-lead">経験、<wbr>教育、<wbr>地元の<wbr>体制。<wbr>どれも、<wbr>検査の<wbr>現場で<wbr>毎日<wbr>積み重ねている<wbr>ものです。</p>
+<a href="#strength" class="fc-link fc-lead">強みを<wbr>見る<span aria-hidden="true">→</span></a>
+</div>
+</div>
+<div class="fc fcx" data-s="5">
+<div class="fc-body">
+<p class="fc-no" aria-hidden="true">05</p>
+<h2 class="fc-t"><span class="ln"><span>確かめる<wbr>ことを、</span></span><span class="ln"><span>ひとつも<wbr>省かない。</span></span></h2>
+<p class="fc-p fc-lead">安心は、<wbr>目に<wbr>見えません。<wbr>だから<wbr>私たちは、<wbr>手順ど<wbr>おりに、<wbr>ひとつずつ<wbr>確かめます。</p>
+<a href="#about" class="fc-link fc-lead">私たちの<wbr>考えを<wbr>読む<span aria-hidden="true">→</span></a>
+</div>
+</div>
+<div class="fc fcx" data-s="6">
+<div class="fc-body">
+<p class="fc-no" aria-hidden="true">06</p>
+<h2 class="fc-t"><span class="ln"><span>ゲートの<wbr>内側で、</span></span><span class="ln"><span>働くと<wbr>いう<wbr>選択。</span></span></h2>
+<p class="fc-p fc-lead">空港と<wbr>港の<wbr>保安検査員、<wbr>内勤スタッフを<wbr>募集しています。</p>
+<a href="recruit.html" class="fc-btn fc-lead">採用情報を<wbr>見る<span aria-hidden="true">→</span></a>
+</div>
 </div>
 
 <header style="position: absolute; left: 0; right: 0; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 28px 40px">
@@ -171,33 +291,12 @@ dl dt{white-space:nowrap}
 </nav>
 </header>
 
-<div class="hero-copy" style="position: absolute; left: 5%; right: 5%; top: 214px; z-index: 4">
-<h1 aria-label="ひとつ上の安心を　一歩先行く安心を" style="margin: 0; font-size: clamp(36px, 7.6vw, 118px); line-height: 1.16; font-weight: 900; letter-spacing: .01em">
-<span aria-hidden="true" style="display: block; white-space: nowrap"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.150s both">ひ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.195s both">と</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.240s both">つ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.285s both">上</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.330s both">の</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.375s both">安</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.420s both">心</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.465s both">を</span></span>
-<span aria-hidden="true" style="display: block; white-space: nowrap; padding-left: .5em"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.510s both">一</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.555s both">歩</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.600s both">先</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.645s both">行</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.690s both">く</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.735s both">安</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.780s both">心</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.825s both">を</span></span>
-</h1>
-<p class="sub-en" style="margin: 30px 0 0; display: flex; align-items: center; gap: 18px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(14px, 1.3vw, 19px); font-weight: 700; letter-spacing: .42em; color: #BFE0F7; text-shadow: 0 1px 8px rgba(6,14,26,.9); animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2s both">ONE LEVEL OF SECURITY<span class="tag-line" aria-hidden="true" style="flex: 0 0 72px; height: 1px; background: #8FBFE3"></span></p>
-<p style="margin: 32px 0 0; max-width: 30em; font-size: 17px; line-height: 2; color: #DCE5F1; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.2s both">石垣空港と<wbr>石垣港で、<wbr>旅客と<wbr>手荷物の<wbr>安全を<wbr>確かめる。<br>空と<wbr>海の<wbr>玄関口を<wbr>守る、<wbr>保安検査の<wbr>専門チームです。</p>
-<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.4s both">
-<a href="#contact" class="btn-sheen" data-mag style="display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 34px; background: #4FA3D9; color: #06101E; font-weight: 700; font-size: 16px; border-radius: 999px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">業務の<wbr>ご相談</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
-<a href="recruit.html" data-mag style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; border: 1px solid rgba(220,229,241,.55); color: #FFFFFF; font-size: 16px; border-radius: 999px; text-decoration: none; backdrop-filter: blur(6px); transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">採用情報を<wbr>見る</span></a>
-</div>
-</div>
-
-<div class="brk brk-ice hide-sp hero-panel" style="position: absolute; right: 5%; top: 430px; z-index: 4; width: 300px; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.6s both">
-<div style="padding: 22px 24px; background: rgba(7,15,27,.62); backdrop-filter: blur(8px)">
-<p style="margin: 0; font-size: 12px; letter-spacing: .14em; color: #8FBFE3">業務を<wbr>行う<wbr>場所</p>
-<p style="margin: 14px 0 0; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700"><span class="dot"></span>石垣空港</p>
-<p style="margin: 10px 0 0; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700"><span class="dot" style="animation-delay: .9s"></span>石垣港</p>
-<p style="margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(143,191,227,.3); font-size: 12px; line-height: 1.7; color: #A9BBD1">空と<wbr>海、<wbr>ふたつの<wbr>玄関口で<br>保安検査を<wbr>担っています。</p>
-</div>
-</div>
-
-<p class="cand note-sp" style="right: 5%; bottom: 196px">差し替え候補 A｜現場の<wbr>映像<wbr>（撮影許可の<wbr>範囲）</p>
+<div class="film-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 9; background: #0A1422; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transform: translateY(-100%); animation: ldOut .55s cubic-bezier(.8,0,.2,1) .9s both">
 <div style="display: flex; overflow: hidden; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .3em"><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.00s both">S</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.03s both">A</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.06s both">F</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.09s both">E</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.12s both">T</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.15s both">Y</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.18s both"> </span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.21s both">D</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.24s both">E</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.27s both">F</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.30s both">E</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.33s both">N</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.36s both">S</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.39s both">E</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.42s both"> </span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.45s both">J</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.48s both">A</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.51s both">P</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.54s both">A</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.57s both">N</span></div>
 <div style="width: 220px; height: 2px; background: #24395A"><div style="height: 100%; background: #4FA3D9; transform-origin: 0 50%; animation: ldBar .7s cubic-bezier(.65,0,.35,1) .05s both"></div></div>
+</div>
 </div>
 </section>
 
@@ -555,7 +654,118 @@ dl dt{white-space:nowrap}
     window.addEventListener('resize', function () { setup(); tick(); });
     setup(); tick();
   }
-  video(); reveal(); count(); parallax(); motion();
+  function filmRun(root, base) {
+  var sec = root.querySelector('.film');
+  if (!sec) return null;
+  var stage = sec.querySelector('.film-stage'), ring = sec.querySelector('.film-ring'), floor = sec.querySelector('.film-floor');
+  var panels = Array.prototype.slice.call(sec.querySelectorAll('.film-panel'));
+  var copies = Array.prototype.slice.call(sec.querySelectorAll('.fc'));
+  var dots = Array.prototype.slice.call(sec.querySelectorAll('.film-dots i'));
+  var N = panels.length, A = 360 / N, TR = 0.74, D = 7, TOTAL = 193;
+  var S = [[0, 0], [0, 36], [36, 66], [66, 96], [96, 126], [126, 156], [156, 193]];
+  var inner = panels.map(function (p) { return p.querySelector('.film-in'); });
+  var shade = panels.map(function (p) { return p.querySelector('.film-shade'); });
+  var cv = panels.map(function (p) { return p.querySelector('canvas'); });
+  var ctx = cv.map(function (c) { return c ? c.getContext('2d') : null; });
+  var drawn = cv.map(function () { return -1; });
+  var imgs = [], ok = [];
+  var W = 0, H = 0, R = 0, seg = 0, raf = 0, alive = true, onCopy = -2, onDot = -1;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  function smooth(v) { return v * v * (3 - 2 * v); }
+  function pad(n) { return ('00' + n).slice(-3); }
+  function req() { if (!raf && alive) raf = requestAnimationFrame(tick); }
+  function load(i) {
+    if (imgs[i]) return;
+    var im = new Image();
+    im.onload = function () { ok[i] = true; req(); };
+    im.src = base + 'f' + pad(i) + '.webp';
+    imgs[i] = im;
+  }
+  var queue = [], qi = 0;
+  for (var a = 1; a < N; a++) queue.push(S[a][0], S[a][1] - 1);
+  for (var b = 0; b < TOTAL; b++) queue.push(b);
+  function pump() {
+    if (!alive) return;
+    var c = 0;
+    while (qi < queue.length && c < 8) { var f = queue[qi++]; if (!imgs[f]) { load(f); c++; } }
+    if (qi < queue.length) setTimeout(pump, 90);
+  }
+  function near(i, lo, hi) {
+    for (var d = 0; d < 48; d++) {
+      if (i - d >= lo && ok[i - d]) return i - d;
+      if (i + d < hi && ok[i + d]) return i + d;
+    }
+    return -1;
+  }
+  function draw(p, f) {
+    var c = cv[p]; if (!c) return;
+    var g = near(f, S[p][0], S[p][1]);
+    if (g < 0 || g === drawn[p]) return;
+    var im = imgs[g], cw = c.width, ch = c.height;
+    var s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+    var dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+    ctx[p].drawImage(im, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    drawn[p] = g;
+  }
+  function size() {
+    sec.classList.add('film-on');
+    W = stage.clientWidth; H = stage.clientHeight;
+    R = (W / 2) / Math.tan(Math.PI / N);
+    seg = Math.max(560, window.innerHeight * 0.95);
+    sec.style.height = Math.round(H + seg * (N - 1 + TR)) + 'px';
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    panels.forEach(function (p, i) {
+      p.style.transform = 'rotateY(' + (i * A).toFixed(3) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
+      var c = cv[i];
+      if (c) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); drawn[i] = -1; }
+    });
+  }
+  function tick() {
+    raf = 0; if (!alive) return;
+    var r = sec.getBoundingClientRect();
+    var s = Math.max(0, Math.min(-r.top, sec.offsetHeight - H));
+    var x = Math.min(s / seg, N - 1 + TR - 0.0001);
+    var k = Math.floor(x), t = x - k;
+    var u = k < N - 1 ? ease(clamp((t - TR) / (1 - TR))) : 0;
+    var tt = clamp(t / TR);
+    var th = u > 0 ? -k * A - D - (A - 2 * D) * u : -k * A + D - 2 * D * smooth(tt);
+    var pull = Math.sin(Math.PI * u);
+    ring.style.transform = 'translateZ(' + (-R - pull * W * 0.7).toFixed(1) + 'px) rotateY(' + th.toFixed(3) + 'deg)';
+    if (floor) floor.style.backgroundPosition = (th * 14).toFixed(1) + 'px ' + (s * 0.25).toFixed(1) + 'px';
+    panels.forEach(function (p, i) {
+      var rel = ((th + i * A + 180) % 360 + 360) % 360 - 180;
+      var vis = Math.abs(rel) < A * 1.6;
+      p.style.visibility = vis ? 'visible' : 'hidden';
+      if (!vis) return;
+      var z = i === k ? 1.16 - 0.06 * tt : 1.16;
+      if (inner[i]) inner[i].style.transform = 'translate3d(' + (rel / A * W * 0.07).toFixed(1) + 'px,0,0) scale(' + z.toFixed(3) + ')';
+      if (shade[i]) shade[i].style.opacity = Math.min(0.55, Math.abs(rel) / A * 0.7).toFixed(3);
+    });
+    if (k >= 1) draw(k, S[k][0] + Math.round(tt * (S[k][1] - S[k][0] - 1)));
+    if (k + 1 < N) draw(k + 1, S[k + 1][0]);
+    if (k - 1 >= 1) draw(k - 1, S[k - 1][1] - 1);
+    var on = (k < N - 1 && t > TR - 0.05) ? -1 : k;
+    if (on !== onCopy) { onCopy = on; copies.forEach(function (c, i) { c.classList.toggle('is-on', i === on); }); }
+    if (k !== onDot) { onDot = k; dots.forEach(function (d, i) { d.classList.toggle('on', i === k); }); }
+  }
+  function onResize() { size(); req(); }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', onResize);
+  size(); tick(); pump();
+  return function () {
+    alive = false;
+    window.removeEventListener('scroll', req);
+    window.removeEventListener('resize', onResize);
+    if (raf) cancelAnimationFrame(raf);
+    sec.classList.remove('film-on');
+    sec.style.height = '';
+  };
+  }
+  var filmOff = null;
+  function film() { if (filmOff) { filmOff(); filmOff = null; } if (!reduce()) filmOff = filmRun(root, 'seq/'); }
+  if (mq.addEventListener) mq.addEventListener('change', film);
+  video(); reveal(); count(); parallax(); motion(); film();
   var onMq = function () { video(); if (reduce()) { root.classList.remove('js-rv'); root.querySelectorAll('.rv').forEach(function (e) { e.classList.add('is-in'); }); } };
   if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
 })();
