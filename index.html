@@ -149,8 +149,6 @@ dl dt{white-space:nowrap}
 .film-in canvas,.film-in img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .film-in .ffg{object-fit:cover;object-position:50% 30%}
 .film-in .fbg,.film-in .film-bg{display:none}
-.pf-fit .film-in .ffg{object-fit:contain;object-position:50% 40%}
-.pf-fit .film-in .fbg,.pf-fit .film-in .film-bg{display:block;object-fit:cover;filter:blur(22px) brightness(.8) saturate(1.1);transform:scale(1.25)}
 .film-shade{position:absolute;inset:0;background:linear-gradient(90deg,#1A4A8C,#0C2C62);mix-blend-mode:multiply;opacity:0;pointer-events:none}
 .win{position:relative;height:520px;overflow:hidden;background:#0B2756;color:#FFFFFF}
 .win-hero{overflow:hidden}
@@ -693,10 +691,10 @@ dl dt{white-space:nowrap}
   }
   function draw(p, f) {
     if (!cv[p]) return;
+    if (!ok[f]) for (var q = 0; q < 6 && f + q < S[p][1]; q++) load(f + q);
     var g = near(f, S[p][0], S[p][1]);
     if (g < 0 || g === drawn[p]) return;
-    paint(cv[p], imgs[g], fit);
-    if (fit && bg[p]) paint(bg[p], imgs[g], false);
+    paint(cv[p], imgs[g], false);
     drawn[p] = g;
   }
   function measure() {
