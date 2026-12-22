@@ -15,7 +15,8 @@ body{margin:0;background:#FFFFFF}
 .nw{white-space:nowrap}
 .fx{display:inline}
 .hd{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(255,255,255,.96);border-bottom:1px solid #DDE4EE;backdrop-filter:blur(8px)}
-.hd .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.1em;color:#17273D;text-decoration:none}
+.hd .logo{display:block;line-height:0}
+.hd .logo img{display:block;height:40px;width:auto}
 .hd nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;font-size:14px}
 .hd nav a{color:#17273D;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .hd nav a:hover,.hd nav a[aria-current="page"]{border-bottom-color:#4FA3D9}
@@ -90,7 +91,7 @@ body{margin:0;background:#FFFFFF}
 .pv p,.pv li{font-size:15px;line-height:2;color:#2E4260}
 .pv ol,.pv ul{margin:0;padding-left:1.4em}
 @media (max-width:900px){
-.hd{padding:14px 20px}
+.hd{padding:14px 20px}.hd .logo img{height:30px}
 .hd nav{width:100%;gap:4px 18px;font-size:13px}
 .hd nav a{white-space:nowrap}
 .hd .cta{padding:8px 16px}
@@ -115,7 +116,7 @@ body{margin:0;background:#FFFFFF}
 <body>
 <div class="pg">
 <header class="hd">
-<a class="logo" href="index.html">SAFETY DEFENSE JAPAN</a>
+<a class="logo" href="index.html"><img src="assets/logo.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73"></a>
 <nav aria-label="メイン">
 <a href="index.html#service">業務</a>
 <a href="index.html#strength">強み</a>
@@ -139,7 +140,7 @@ body{margin:0;background:#FFFFFF}
 <h2 id="h-msg">役員メッセージ</h2>
 <div class="msg">
 <div>
-<div class="por"><img src="assets/rec-back2.jpg" alt=""><span>仮の<wbr>写真。<wbr>代表の<wbr>ポートレート<br><span class="nw">（撮影予定・Q57）に</span><wbr>差し替えます</span></div>
+<div class="por" aria-hidden="true"></div>
 <p class="nm">代表取締役<b>筒井 憲一</b></p>
 </div>
 <div>
@@ -194,7 +195,7 @@ body{margin:0;background:#FFFFFF}
 </section>
 <footer class="ft">
 <div class="in">
-<div><p class="lg" style="margin: 0 0 8px">SAFETY DEFENSE JAPAN</p><p style="margin: 0">セーフティ<wbr>ディフェンス<wbr>ジャパン株式会社</p><p style="margin: 6px 0 0">業務の<wbr>ご相談 <a href="tel:0743590256">0743-59-0256</a>（受付 9:00〜18:00）</p></div>
+<div><p class="lg" style="margin: 0 0 12px"><img src="assets/logo-w.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73" style="display: block; height: 38px; width: auto"></p><p style="margin: 6px 0 0">業務の<wbr>ご相談 <a href="tel:0743590256">0743-59-0256</a>（受付 9:00〜18:00）</p></div>
 <nav aria-label="フッター">
 <a href="index.html">トップ</a><a href="index.html#service">業務</a><a href="company.html">会社情報</a><a href="faq.html">よく<wbr>ある<wbr>質問</a><a href="recruit.html">採用情報</a><a href="index.html#contact">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a>
 </nav>
