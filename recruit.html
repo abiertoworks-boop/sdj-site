@@ -73,6 +73,20 @@ textarea.ap-in{height:96px;padding-top:10px;resize:vertical}
 .ap-send:hover i{transform:translateX(6px)}
 @media (max-width: 900px){.br{display:flex!important;flex-direction:column}.br>.t{padding:0 24px 32px!important;width:100%;box-sizing:border-box}.br>.m{width:100%}.vo{grid-template-columns:1fr;row-gap:40px}.vo>.b{margin-top:0}.ap{grid-template-columns:1fr;gap:48px}.ap form{padding:36px 24px 32px!important}.job{padding:32px 22px 28px!important}.job-ph{margin:-32px -22px 24px}.job>div{grid-template-columns:76px minmax(0,1fr)!important}}
 @media (max-width: 720px){section h2{font-size:clamp(26px,7.4vw,40px)!important}.chk{columns:1!important}.pp{margin-top:0!important}.cut-pad{padding:36px 24px!important}}
+.film{display:grid;grid-template-columns:minmax(40px,1fr) minmax(0,600px) minmax(0,600px) minmax(40px,1fr);padding:110px 0 96px;background:#FFFFFF;color:#17273D}
+.film-t{grid-column:2}
+.film-p{grid-column:3;align-self:end;padding-left:64px}
+.film-v{grid-column:2/5;position:relative;margin-top:44px;aspect-ratio:16/9;background:#F3F6FA;overflow:hidden}
+.film-v video{display:block;width:100%;height:100%;object-fit:cover}
+.film-c{grid-column:2/4;margin-top:18px;font-size:12px;line-height:1.9;color:#5E6F86}
+.film-c a{color:#5E6F86}
+.film-b{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:999px;background:#0E1E3A;color:#FFFFFF;font-size:16px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:background .25s}
+.film-b:hover{background:#1E6CA6}
+.film-b:focus-visible{outline:3px solid #4FA3D9;outline-offset:3px}
+.film-b[hidden]{display:none}
+.film-on{left:32px;bottom:32px}
+.film-hold{right:24px;top:24px;width:44px;min-height:44px;padding:0;background:rgba(14,30,58,.72)}
+@media (max-width: 900px){.film{display:block;padding:72px 0 64px}.film-t,.film-p,.film-c{padding:0 24px}.film-p{margin-top:16px}.film-v{margin-top:32px}.film-on{left:12px;bottom:8px;min-height:44px;padding:0 18px;font-size:14px}.film-hold{right:10px;top:10px}}
 .zoom img{transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
 .zoom:hover img{transform:scale(1.07)}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
@@ -112,6 +126,20 @@ textarea.ap-in{height:96px;padding-top:10px;resize:vertical}
 <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.8; color: #C8D4E3"><span id="chip-body">光が通路を進み、4つの確認を通り抜けていきます。</span></p>
 <div aria-hidden="true" style="margin-top: 14px; display: flex; gap: 6px"><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span><span style="flex: 1; height: 3px; border-radius: 2px; transition: background .5s; background: rgba(143,191,227,.22)"></span></div>
 </div>
+</section>
+
+<section id="film" class="film" aria-labelledby="film-title">
+<h2 id="film-title" class="film-t" style="margin: 0; font-size: 40px; line-height: 1.45; font-weight: 900">この島が<wbr>好きだから、<br>誇りを<wbr>持って<wbr>守れる。</h2>
+<p class="film-p" style="margin-bottom: 0; font-size: 16px; line-height: 1.9; color: #44566F"><span class="nw">石垣島の上空から、</span><wbr><span class="nw">空港の保安検査場まで。</span><br><span class="nw">仕事の舞台を、</span><wbr><span class="nw">41秒の映像で</span><wbr>ご覧ください。</p>
+<div class="film-v">
+<video id="film-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/film-ishigaki.jpg" aria-label="石垣島の上空から石垣空港に降り、保安検査場で保安員が迎える、3DCGの映像。音楽のみで、ナレーションはありません。">
+<source src="assets/film-ishigaki-sp.mp4" type="video/mp4" media="(max-width: 720px)">
+<source src="assets/film-ishigaki.mp4" type="video/mp4">
+</video>
+<button type="button" class="film-b film-on" id="film-on" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5zM13.4 7.2a4 4 0 0 1 0 5.6M15.8 4.8a7.4 7.4 0 0 1 0 10.4"></path></svg><span id="film-on-t">音ありで見る</span></button>
+<button type="button" class="film-b film-hold" id="film-hold" aria-label="動画を止める" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path id="film-hold-i" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"></path></svg></button>
+</div>
+<p class="film-c" style="margin-bottom: 0"><span class="nw">3DCGによる</span><wbr><span class="nw">イメージ映像です。</span><wbr><span class="nw">館内の設備や制服は、</span><wbr><span class="nw">実際と異なる場合があります。</span><br><span class="nw">地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 地理院タイル</a>を</span><wbr><span class="nw">加工して作成　</span><wbr><span class="nw">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span></p>
 </section>
 
 <section style="padding: 110px 40px; background: #F3F6FA; color: #17273D">
@@ -566,6 +594,29 @@ c.r.cv(document.getElementById('corridor'));
 var hero = document.getElementById('rec-hero');
 if (hero) { hero.addEventListener('pointermove', c.h.stageMove); hero.addEventListener('pointerleave', c.h.stageLeave); }
 c.componentDidMount();
+})();
+// film: plays silently while it is on screen; the button restarts it with sound and hands over to the browser's own controls
+(function () {
+  var v = document.getElementById('film-video'), on = document.getElementById('film-on'), hold = document.getElementById('film-hold');
+  if (!v || !on || !hold || !('IntersectionObserver' in window)) return;
+  var label = document.getElementById('film-on-t'), icon = document.getElementById('film-hold-i');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  var sound = false, held = calm;
+  v.controls = false; v.muted = true; on.hidden = false;
+  function paint() {
+    if (sound) { on.hidden = true; hold.hidden = true; return; }
+    hold.hidden = calm || v.ended || (v.paused && !held);
+    icon.setAttribute('d', v.paused ? 'M4 2.2v11.6L13.5 8z' : 'M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z');
+    hold.setAttribute('aria-label', v.paused ? '動画を再生する' : '動画を止める');
+    label.textContent = v.ended ? '音ありで、もう一度見る' : '音ありで見る';
+  }
+  function preview() { if (sound || held || v.ended) return; v.muted = true; var p = v.play(); if (p && p.catch) p.catch(paint); }
+  ['play', 'pause', 'ended'].forEach(function (e) { v.addEventListener(e, paint); });
+  hold.addEventListener('click', function () { held = !v.paused; if (held) v.pause(); else preview(); });
+  on.addEventListener('click', function () { sound = true; v.controls = true; v.muted = false; v.volume = 1; try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); paint(); v.focus({ preventScroll: true }); });
+  if (!calm) new IntersectionObserver(function (es, o) { if (es[es.length - 1].isIntersecting) { v.preload = 'auto'; o.disconnect(); } }, { rootMargin: '200px 0px' }).observe(v);
+  new IntersectionObserver(function (es) { var r = es[es.length - 1].intersectionRatio; if (r >= .5) preview(); else if (r < .05 || !sound && r < .3) v.pause(); }, { threshold: [0, .05, .3, .5] }).observe(v);
+  paint();
 })();
 document.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); alert('確認用のページのため、送信はされません。'); }); });
 document.querySelectorAll('form button').forEach(function (b) { b.addEventListener('click', function () { alert('確認用のページのため、送信はされません。'); }); });
