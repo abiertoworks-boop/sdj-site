@@ -17,11 +17,6 @@ body{margin:0;background:#FFFFFF}
 .hd{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(255,255,255,.96);border-bottom:1px solid #DDE4EE;backdrop-filter:blur(8px)}
 .hd .logo{display:block;line-height:0}
 .hd .logo img{display:block;height:40px;width:auto}
-.hd nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;font-size:14px}
-.hd nav a{color:#17273D;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-.hd nav a:hover,.hd nav a[aria-current="page"]{border-bottom-color:#4FA3D9}
-.hd .cta{padding:11px 20px;background:#0E1E3A;color:#FFFFFF!important;border-radius:999px;font-weight:700;border:0!important}
-.hd .cta:hover{background:#1E6CA6}
 .ph{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:420px;background:#0B2756;color:#FFFFFF;overflow:hidden}
 .ph .tx{padding:88px 40px 72px max(40px,5%);display:flex;flex-direction:column;justify-content:flex-end}
 .ph .en{margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;letter-spacing:.24em;color:#8FBFE3}
@@ -65,7 +60,7 @@ body{margin:0;background:#FFFFFF}
 .band h3{margin:0 0 12px;font-size:24px}
 .band p{margin:0 0 24px;font-size:15px;line-height:1.9;color:#DCE5F1}
 .band a.bt{display:inline-flex;gap:12px;align-items:center;padding:15px 26px;background:#4FA3D9;color:#071C42;font-weight:700;text-decoration:none;border-radius:999px}
-.band a.bt.o{background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.55)}
+.band a.bt.o{background:#FFFFFF;color:#0B2756}
 .band a.tel{display:block;margin-top:16px;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#FFFFFF;text-decoration:none}
 .ft{padding:56px 40px 40px;background:#071C42;color:#C8D4E3;font-size:13px}
 .ft .in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:flex-start}
@@ -90,11 +85,19 @@ body{margin:0;background:#FFFFFF}
 .pv h3{margin:44px 0 12px;font-size:19px}
 .pv p,.pv li{font-size:15px;line-height:2;color:#2E4260}
 .pv ol,.pv ul{margin:0;padding-left:1.4em}
+.gnav{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:center;font-size:14px}
+.gnav a{color:#17273D;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.gnav a:hover,.gnav a[aria-current="page"]{color:#17273D;border-bottom-color:#4FA3D9}
+.gnav a.rc{padding:11px 22px;border:0;border-radius:999px;background:#0E1E3A;color:#FFFFFF;font-weight:700}
+.gnav a.rc:hover{background:#1E6CA6;color:#FFFFFF}
+.gnav.on-dark a,.gnav.on-dark a:hover{color:#EEF3FA}
+.gnav.on-dark a.rc{background:#FFFFFF;color:#0B2756}
+.gnav.on-dark a.rc:hover{background:#D9E9F6;color:#0B2756}
+.sns-i{display:flex!important;flex-wrap:nowrap!important;gap:12px!important}
+.sns-i a{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid rgba(200,212,227,.45);border-radius:50%;color:#FFFFFF!important;text-decoration:none;transition:background .25s,color .25s}
+.sns-i a:hover,.sns-i a:focus-visible{background:#FFFFFF;color:#0B2756!important}
 @media (max-width:900px){
 .hd{padding:14px 20px}.hd .logo img{height:30px}
-.hd nav{width:100%;gap:4px 18px;font-size:13px}
-.hd nav a{white-space:nowrap}
-.hd .cta{padding:8px 16px}
 .ph{grid-template-columns:1fr}
 .ph .tx{padding:56px 20px 40px}
 .ph .im{min-height:220px;order:-1}
@@ -111,21 +114,62 @@ body{margin:0;background:#FFFFFF}
 .fq .a{grid-template-columns:32px minmax(0,1fr);padding-right:0}
 .ft{padding:40px 20px 28px}
 }
+.mb,.edge,.dr,.dr-bg{display:none}
+@media (max-width:900px){
+header .gnav{display:none!important}
+header{flex-wrap:nowrap!important;padding-left:20px!important;padding-right:20px!important}
+header>a{min-width:0}
+.mb{display:inline-flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;margin:-6px -10px -6px auto;padding:0;border:0;background:transparent;color:#17273D;cursor:pointer}
+.mb.w{color:#FFFFFF}
+.edge{display:flex;position:fixed;right:0;top:56%;z-index:60;align-items:center;justify-content:flex-end;width:36px;height:96px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.edge span{display:flex;align-items:center;justify-content:center;width:18px;height:76px;border-radius:10px 0 0 10px;background:#0E1E3A;color:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 6px 18px rgba(8,32,74,.35)}
+.dr-bg{display:block;position:fixed;inset:0;z-index:70;background:rgba(7,28,66,.62);opacity:0;visibility:hidden;touch-action:none}
+.dr{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:71;flex-direction:column;width:min(82vw,340px);box-sizing:border-box;padding:18px 24px calc(28px + env(safe-area-inset-bottom));background:#0B2756;color:#FFFFFF;font-family:'Noto Sans JP',sans-serif;transform:translateX(100%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.dr.mv,.dr-bg.mv,.dr.op,.dr-bg.op{visibility:visible}
+.dr.op{transform:none}.dr-bg.op{opacity:1}
+.dr.an{transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility .34s}.dr-bg.an{transition:opacity .34s,visibility .34s}
+.dr-x{align-self:flex-end;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin-right:-12px;padding:0;border:0;background:transparent;color:#FFFFFF;cursor:pointer}
+.dr .gnav{display:block;margin-top:8px;font-size:18px}
+.dr .gnav a,.dr .gnav a:hover{display:flex;align-items:center;justify-content:space-between;padding:19px 2px;border:0;border-bottom:1px solid rgba(143,191,227,.28);border-radius:0;color:#FFFFFF;font-weight:700}
+.dr .gnav a::after{content:"";width:8px;height:8px;border-top:2px solid #8FBFE3;border-right:2px solid #8FBFE3;transform:rotate(45deg)}
+.dr .gnav a[aria-current="page"]{color:#8FD0F5}
+.dr .gnav a.rc,.dr .gnav a.rc:hover{margin-top:24px;padding:17px 24px;border:0;border-radius:999px;background:#FFFFFF;color:#0B2756}
+.dr .gnav a.rc::after{border-color:#0B2756}
+.dr .sns-i{margin-top:auto;padding-top:32px}
+.mb:focus-visible,.edge:focus-visible,.dr a:focus-visible,.dr-x:focus-visible{outline:3px solid #7FD3FF;outline-offset:2px}
+}
+@media (max-width:420px){.rec-logo+span{display:none}}
+@media (max-width:350px){main .nw,section .nw{white-space:normal!important}}
+@media (prefers-reduced-motion:reduce){.dr.an,.dr-bg.an{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="pg">
 <header class="hd">
 <a class="logo" href="index.html"><img src="assets/logo.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73"></a>
-<nav aria-label="メイン">
-<a href="index.html#service">業務</a>
+<nav aria-label="メイン" class="gnav">
+<a href="index.html">トップ</a>
 <a href="index.html#strength">強み</a>
 <a href="company.html">会社情報</a>
 <a href="faq.html">よく<wbr>ある<wbr>質問</a>
-<a href="recruit.html">採用情報</a>
-<a class="cta" href="index.html#contact">お問い合わせ</a>
+<a href="recruit.html" class="rc">採用情報</a>
 </nav>
+<button type="button" class="mb" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7h20M3 13h20M3 19h20"></path></svg></button>
 </header>
+<button type="button" class="edge" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span><svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2 2 8l5.5 6"></path></svg></span></button>
+<div class="dr-bg"></div>
+<div class="dr" id="drawer" role="dialog" aria-modal="true" aria-label="メニュー" inert>
+<button type="button" class="dr-x" aria-label="メニューを閉じる"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"></path></svg></button>
+<nav aria-label="スマホ用メニュー" class="gnav">
+<a href="index.html">トップ</a>
+<a href="index.html#strength">強み</a>
+<a href="company.html">会社情報</a>
+<a href="faq.html">よくある質問</a>
+<a href="recruit.html" class="rc">採用情報</a>
+</nav>
+<nav aria-label="SNS" class="sns-i"><a href="https://www.facebook.com/profile.php?id=100046068193399" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg></a><a href="https://twitter.com/kenichiTsutsui" target="_blank" rel="noopener" aria-label="X（旧Twitter）"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a><a href="https://www.instagram.com/sdj_tsutsui/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a></nav>
+</div>
+
 <section class="ph">
 <div class="tx">
 <p class="en">PRIVACY POLICY</p>
@@ -137,7 +181,7 @@ body{margin:0;background:#FFFFFF}
 <p class="bc"><a href="index.html">トップ</a> <span class="nw">／ プライバシーポリシー</span></p>
 <section class="sec pv" aria-labelledby="h-pv">
 <h2 id="h-pv">個人情報の<wbr>取り扱い</h2>
-<p style="margin: 24px 0 0">セーフティ<wbr>ディフェンス<wbr>ジャパン株式会社は、<wbr>お預かりする<wbr>個人情報を、<wbr>次の<wbr>とおり取り扱います。</p>
+<p style="margin: 24px 0 0">セーフティ<wbr>ディフェンス<wbr>ジャパン株式会社は、<wbr>お預かりする<wbr>個人情報を<wbr>次の<wbr>とおり取り扱います。</p>
 <h3>1. 取得する<wbr>情報</h3>
 <p><span class="nw">お問い合わせ・応募の</span><wbr>フォームや<wbr>お電話で、<wbr>お名前、<wbr>ご連絡先、<wbr><span class="nw">ご相談・応募の</span><wbr>内容などを<wbr>お預かりします。</p>
 <h3>2. 利用する<wbr>目的</h3>
@@ -149,10 +193,9 @@ body{margin:0;background:#FFFFFF}
 <h3><span class="nw">5. 開示・訂正・削除の</span><wbr>ご請求</h3>
 <p>ご本人から、<wbr>お預かりしている<wbr>情報の<wbr><span class="nw">開示・訂正・削除などの</span><wbr>ご請求が<wbr>あった<wbr>場合は、<wbr>ご本人である<wbr>ことを<wbr>確認したうえで<wbr>対応します。</p>
 <h3>6. お問い合わせ窓口</h3>
-<p>セーフティ<wbr>ディフェンス<wbr>ジャパン株式会社<br>電話 0743-59-0256<wbr>（受付 9:00〜18:00）<span class="tag">窓口を<wbr>確認</span></p>
+<p>セーフティ<wbr>ディフェンス<wbr>ジャパン株式会社<br>電話 0743-59-0256<wbr>（受付 9:00〜18:00）</p>
 <h3>7. 改定</h3>
 <p>内容は、<wbr>必要に<wbr>応じて<wbr>見直します。<wbr>改定した<wbr>ときは、<wbr>この<wbr>ページで<wbr>お知らせします。</p>
-<p class="note">た<wbr>たき台です。<br>内容は<wbr>御社で<wbr>確認し、<wbr>必要に<wbr>応じて<wbr>専門家の<wbr>確認を<wbr>受けてから<wbr>公開します<wbr><span class="nw">（Q39・Q74）。</span></p>
 </section>
 <footer class="ft">
 <div class="in">
@@ -160,13 +203,69 @@ body{margin:0;background:#FFFFFF}
 <nav aria-label="フッター">
 <a href="index.html">トップ</a><a href="index.html#service">業務</a><a href="company.html">会社情報</a><a href="faq.html">よく<wbr>ある<wbr>質問</a><a href="recruit.html">採用情報</a><a href="index.html#contact">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a>
 </nav>
-<nav aria-label="SNS" class="sns"><a href="https://www.facebook.com/profile.php?id=100046068193399" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/kenichiTsutsui" target="_blank" rel="noopener">X<wbr>（旧Twitter）</a><a href="https://www.instagram.com/sdj_tsutsui/" target="_blank" rel="noopener">Instagram</a></nav>
+<nav aria-label="SNS" class="sns-i"><a href="https://www.facebook.com/profile.php?id=100046068193399" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg></a><a href="https://twitter.com/kenichiTsutsui" target="_blank" rel="noopener" aria-label="X（旧Twitter）"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a><a href="https://www.instagram.com/sdj_tsutsui/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a></nav>
 </div>
 <small>© セーフティ<wbr>ディフェンス<wbr>ジャパン株式会社</small>
 </footer>
 </div>
 <script>
 
+// phone menu: swipe left from the right part of the screen, or tap the edge tab / menu button
+(function () {
+  var d = document.getElementById('drawer'), bg = document.querySelector('.dr-bg');
+  if (!d || !bg) return;
+  var openers = Array.prototype.slice.call(document.querySelectorAll('.mb,.edge')), last = null, open = false, t = null;
+  var small = window.matchMedia('(max-width: 900px)');
+  function cls(n, on) { d.classList.toggle(n, on); bg.classList.toggle(n, on); }
+  function clear() { d.style.transform = ''; bg.style.opacity = ''; cls('mv', false); }
+  function set(v, from) {
+    var was = open; open = v; cls('an', true); void d.offsetWidth; cls('op', v); clear();
+    d.inert = !v; document.documentElement.style.overflow = v ? 'hidden' : '';
+    openers.forEach(function (b) { b.setAttribute('aria-expanded', String(v)); });
+    if (v && !was) { last = from || null; d.querySelector('.dr-x').focus({ preventScroll: true }); }
+    if (!v && was && last) { last.focus({ preventScroll: true }); last = null; }
+  }
+  openers.forEach(function (b) { b.addEventListener('click', function () { set(true, b); }); });
+  bg.addEventListener('click', function () { set(false); });
+  d.querySelector('.dr-x').addEventListener('click', function () { set(false); });
+  Array.prototype.forEach.call(d.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { last = null; set(false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (!open) return;
+    if (e.key === 'Escape') { set(false); return; }
+    if (e.key !== 'Tab') return;
+    var f = d.querySelectorAll('a,button'), a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
+  document.addEventListener('touchstart', function (e) {
+    t = null;
+    if (!small.matches || e.touches.length !== 1) return;
+    var p = e.touches[0];
+    if (!open && (p.clientX < window.innerWidth * 0.65 || (e.target.closest && e.target.closest('input,textarea,select,video,iframe')))) return;
+    t = { x: p.clientX, y: p.clientY, dx: 0, on: false, at: Date.now() };
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!t) return;
+    var p = e.touches[0], dx = p.clientX - t.x, dy = p.clientY - t.y;
+    if (!t.on) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { t = null; return; }
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      if (open ? dx < 0 : dx > 0) { t = null; return; }
+      t.on = true; cls('an', false); cls('mv', true);
+    }
+    if (e.cancelable) e.preventDefault();
+    var w = d.offsetWidth, s = Math.max(0, Math.min(w, open ? dx : w + dx));
+    t.dx = dx; d.style.transform = 'translateX(' + s + 'px)'; bg.style.opacity = String(1 - s / w);
+  }, { passive: false });
+  function end() {
+    if (!t) return;
+    var k = t; t = null; if (!k.on) return;
+    var fast = Date.now() - k.at < 300 && Math.abs(k.dx) > 30, far = Math.abs(k.dx) > d.offsetWidth * 0.3;
+    set(fast || far ? !open : open);
+  }
+  document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+  small.addEventListener('change', function () { if (!small.matches && open) set(false); });
+})();
 </script>
 </body>
 </html>
