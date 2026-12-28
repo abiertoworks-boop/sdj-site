@@ -80,7 +80,7 @@ textarea.ap-in{height:96px;padding-top:10px;resize:vertical}
 .film-v video{display:block;width:100%;height:100%;object-fit:cover}
 .film-c{grid-column:2/4;margin-top:18px;font-size:12px;line-height:1.9;color:#5E6F86}
 .film-c a{color:#5E6F86}
-.film-b{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:999px;background:#0E1E3A;color:#FFFFFF;font-size:16px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:background .25s}
+.film-b{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius: 2px;background:#0E1E3A;color:#FFFFFF;font-size:16px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:background .25s}
 .film-b:hover{background:#1E6CA6}
 .film-b:focus-visible{outline:3px solid #4FA3D9;outline-offset:3px}
 .film-b[hidden]{display:none}
@@ -90,7 +90,7 @@ textarea.ap-in{height:96px;padding-top:10px;resize:vertical}
 .gnav{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:center;font-size:14px}
 .gnav a{color:#17273D;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .gnav a:hover,.gnav a[aria-current="page"]{color:#17273D;border-bottom-color:#4FA3D9}
-.gnav a.rc{padding:11px 22px;border:0;border-radius:999px;background:#0E1E3A;color:#FFFFFF;font-weight:700}
+.gnav a.rc{padding:11px 22px;border:0;border-radius: 2px;background:#0E1E3A;color:#FFFFFF;font-weight:700}
 .gnav a.rc:hover{background:#1E6CA6;color:#FFFFFF}
 .gnav.on-dark a,.gnav.on-dark a:hover{color:#EEF3FA}
 .gnav.on-dark a.rc{background:#FFFFFF;color:#0B2756}
@@ -206,7 +206,7 @@ section[id]{scroll-margin-top:84px}
 .bn-p>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;background:linear-gradient(0deg,rgba(9,34,78,.96) 26%,rgba(9,34,78,.72) 52%,rgba(9,34,78,0) 82%)}
 .bn-p h3{margin:0 0 18px;font-size:clamp(22px,2.2vw,30px);line-height:1.5;font-weight:900}
 .bn-p ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.bn-p li{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:999px;background:#FFFFFF;color:#0B2756;font-size:15px;font-weight:700}
+.bn-p li{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius: 2px;background:#FFFFFF;color:#0B2756;font-size:15px;font-weight:700}
 .bn-t{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:200px;box-sizing:border-box;padding:26px;border-radius:24px;background:#EAF3FB;color:#0B2756;transition:background .3s}
 .bn-t:hover{background:#D6E9F8}
 .bn-t i{color:#1E6CA6;line-height:0}
@@ -219,8 +219,8 @@ section[id]{scroll-margin-top:84px}
 .job-ph{position:relative}
 .job-ph img{transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .job:hover .job-ph img{transform:scale(1.05)}
-.job-tg{position:absolute;z-index:1;left:20px;bottom:18px;padding:7px 16px;border-radius:999px;background:#FFFFFF;color:#0B2756;font-size:13px}
-.job-a{display:flex;align-items:center;justify-content:space-between;min-height:52px;margin-top:auto;padding:0 22px;border-radius:999px;background:#0B2756;color:#FFFFFF;font-size:15px;font-weight:700;text-decoration:none;transition:background .25s;transform:translateY(8px)}
+.job-tg{position:absolute;z-index:1;left:20px;bottom:18px;padding:7px 16px;border-radius: 2px;background:#FFFFFF;color:#0B2756;font-size:13px}
+.job-a{display:flex;align-items:center;justify-content:space-between;min-height:52px;margin-top:auto;padding:0 22px;border-radius: 2px;background:#0B2756;color:#FFFFFF;font-size:15px;font-weight:700;text-decoration:none;transition:background .25s;transform:translateY(8px)}
 .job>div:last-of-type{margin-bottom:32px}
 .job-a i{font-style:normal}
 .job-a:hover{background:#1E6CA6}
@@ -267,7 +267,7 @@ section[id]{scroll-margin-top:84px}
 .fl ol::after{transform:scaleY(var(--p))}
 .rcta{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -8px 24px rgba(11,39,86,.16);transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
 .rcta.on{transform:none;visibility:visible}
-.rcta a{display:flex;flex:1;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:#E6F0F9;color:#0B2756;font-size:15px;font-weight:700;text-decoration:none}
+.rcta a{display:flex;flex:1;align-items:center;justify-content:center;min-height:50px;border-radius: 2px;background:#E6F0F9;color:#0B2756;font-size:15px;font-weight:700;text-decoration:none}
 .rcta a.m{flex:1.4;background:#1E6CA6;color:#FFFFFF}
 }
 @media (max-width:720px){
@@ -281,6 +281,74 @@ section[id]{scroll-margin-top:84px}
 }
 .zoom img{transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
 .zoom:hover img{transform:scale(1.07)}
+/* flat */
+.gnav a.rc,.dr .gnav a.rc,.dr .gnav a.rc:hover,.bf-send,.btn-sheen{border-radius:2px!important}
+.sns-i{gap:6px!important}
+.sns-i a{border:0!important;border-radius:0!important}
+.sns-i a svg{width:24px;height:24px}
+.sns-i a:hover,.sns-i a:focus-visible{background:transparent!important;color:#8FD0F5!important}
+.film-b,.job-a,.rcta a{border-radius:2px}
+.wk i{width:76px;height:76px;border-radius:0;background:none;justify-content:flex-start;--ic-bg:#fff}
+.wk i svg{width:60px;height:60px}
+.wk li:hover i{background:none;color:#0B2756;--ic-bg:#fff}
+.tr-b{margin:0;padding:44px max(40px,calc(50vw - 600px)) 44px 44px;border-radius:0}
+.tr-b.b{background:#4FA3D9}
+.tr-b li i{width:40px;height:40px;border-radius:0;background:none}
+.tr-b.a li i{color:#1E6CA6}
+.tr-b li i svg{width:38px;height:38px}
+.tr-g{gap:0}
+.tr-g>div{padding:4px 28px;border-radius:0;background:none;border-left:1px solid rgba(143,191,227,.35)}
+.tr-g>div:first-child{padding-left:0;border-left:0}
+.tr-g i{width:auto;height:auto;border-radius:0;background:none;color:#8FD0F5;justify-content:flex-start;--ic-bg:#0B2756}
+.tr-g i svg{width:68px;height:68px}
+.tr-k{gap:2px}
+.tr-k li{border-radius:0}
+.dy{padding:110px 0 0;background:#FFFFFF}
+.day{max-width:none;margin-top:56px}
+.day li{--c:#0B2756;align-items:center;padding:56px 20px 64px;box-sizing:border-box;color:var(--c)}
+.day li:nth-child(1){background:#E3F0FA}.day li:nth-child(2){background:#B5D9F2}.day li:nth-child(3){background:#6DB4E2}.day li:nth-child(4){background:#0B2756;--c:#FFFFFF}
+.day-i{display:flex;flex-direction:column;align-items:center;gap:18px;width:auto;height:auto}
+.day-i b{position:static;width:auto;height:auto;border-radius:0;background:none;color:var(--c);font-size:52px;line-height:1}
+.day-i span{width:auto;height:auto;border-radius:0;background:none;color:var(--c);box-shadow:none;--ic-bg:transparent}
+.day-i span svg{width:92px;height:92px}
+.day h3{color:var(--c)}
+.day-x p{color:var(--c)}
+.day li:not(:last-child)::before{left:auto;right:16px;top:170px;width:52px;background:var(--c)}
+.day li:not(:last-child)::after{left:auto;right:16px;top:165px;border-color:var(--c)}
+.bn-g{gap:2px}
+.bn-p,.bn-t{border-radius:0}
+.bn-p ul{gap:14px 32px}
+.bn-p li{padding:0;border-radius:0;background:none;color:#FFFFFF;font-size:17px}
+.bn-t i svg{width:56px;height:56px}
+.job{border-radius:0}
+.job-tg{left:0;bottom:0;padding:9px 20px;border-radius:0;background:#0B2756;color:#FFFFFF}
+.fl ol::before,.fl ol::after{top:0}
+.fl li{padding-top:40px}
+.fl i{width:auto;height:auto;border-radius:0;background:none;color:#8FD0F5;justify-content:flex-start;--ic-bg:#0B2756}
+.fl i svg{width:72px;height:72px}
+@media (max-width:1100px){.tr-g{gap:36px 0}.tr-g>div:nth-child(odd){padding-left:0;border-left:0}.day-i span svg{width:76px;height:76px}.day li:not(:last-child)::before{width:32px;top:160px}.day li:not(:last-child)::after{top:155px}}
+@media (max-width:900px){
+.tr-b{margin:0;padding:36px 24px 40px}
+.dy{padding:80px 0 0}
+.day{gap:0;max-width:none;margin-top:36px}
+.day li{align-items:center;gap:20px;padding:26px 24px 34px}
+.day-i{flex-direction:row;gap:16px;width:auto;height:auto}
+.day-i b{width:26px;font-size:40px}
+.day-i span svg{width:66px;height:66px}
+.day li:not(:last-child)::before{left:98px;right:auto;top:auto;bottom:8px;width:2px;height:22px}
+.day li:not(:last-child)::after{left:93px;right:auto;top:auto;bottom:9px}
+.bn-t i svg{width:46px;height:46px}
+.fl li{padding:0 0 0 28px}
+.fl i{width:auto;height:auto}.fl i svg{width:54px;height:54px}
+.fl ol::before,.fl ol::after{display:none}
+.fl li,.fl li:first-child{padding:22px 0;border-top:1px solid rgba(143,191,227,.3)}
+}
+@media (max-width:720px){
+.tr-g{gap:0}
+.tr-g>div,.tr-g>div:first-child{padding:20px 0;border-left:0;border-top:1px solid rgba(143,191,227,.3)}
+.tr-g i{width:auto;height:auto}.tr-g i svg{width:52px;height:52px}
+.tr-k{gap:2px}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 .mb,.edge,.dr,.dr-bg{display:none}
 @media (max-width:900px){
@@ -290,7 +358,7 @@ header>a{min-width:0}
 .mb{display:inline-flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;margin:-6px -10px -6px auto;padding:0;border:0;background:transparent;color:#17273D;cursor:pointer}
 .mb.w{color:#FFFFFF}
 .edge{display:flex;position:fixed;right:0;top:56%;z-index:60;align-items:center;justify-content:flex-end;width:36px;height:96px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.edge span{display:flex;align-items:center;justify-content:center;width:18px;height:76px;border-radius:10px 0 0 10px;background:#0E1E3A;color:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 6px 18px rgba(8,32,74,.35)}
+.edge span{display:flex;align-items:center;justify-content:center;width:18px;height:76px;border-radius:0;background:#0E1E3A;color:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 6px 18px rgba(8,32,74,.35)}
 .dr-bg{display:block;position:fixed;inset:0;z-index:70;background:rgba(7,28,66,.62);opacity:0;visibility:hidden;touch-action:none}
 .dr{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:71;flex-direction:column;width:min(82vw,340px);box-sizing:border-box;padding:18px 24px calc(28px + env(safe-area-inset-bottom));background:#0B2756;color:#FFFFFF;font-family:'Noto Sans JP',sans-serif;transform:translateX(100%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 .dr.mv,.dr-bg.mv,.dr.op,.dr-bg.op{visibility:visible}
@@ -301,7 +369,7 @@ header>a{min-width:0}
 .dr .gnav a,.dr .gnav a:hover{display:flex;align-items:center;justify-content:space-between;padding:19px 2px;border:0;border-bottom:1px solid rgba(143,191,227,.28);border-radius:0;color:#FFFFFF;font-weight:700}
 .dr .gnav a::after{content:"";width:8px;height:8px;border-top:2px solid #8FBFE3;border-right:2px solid #8FBFE3;transform:rotate(45deg)}
 .dr .gnav a[aria-current="page"]{color:#8FD0F5}
-.dr .gnav a.rc,.dr .gnav a.rc:hover{margin-top:24px;padding:17px 24px;border:0;border-radius:999px;background:#FFFFFF;color:#0B2756}
+.dr .gnav a.rc,.dr .gnav a.rc:hover{margin-top:24px;padding:17px 24px;border:0;border-radius:2px;background:#FFFFFF;color:#0B2756}
 .dr .gnav a.rc::after{border-color:#0B2756}
 .dr .sns-i{margin-top:auto;padding-top:32px}
 .mb:focus-visible,.edge:focus-visible,.dr a:focus-visible,.dr-x:focus-visible{outline:3px solid #7FD3FF;outline-offset:2px}
@@ -351,8 +419,8 @@ header>a{min-width:0}
 </h1>
 <p style="margin: 30px 0 0; font-size: 16px; line-height: 2; color: #C8D4E3; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 1.4s both">石垣空港の<wbr>保安検査員と、<wbr>内勤スタッフ<wbr><span class="nw">（事務・管制・営業）を</span><wbr>募集しています。<br>研修中も<wbr>給与あり。<wbr>資格の<wbr>取得を<wbr>支援します。</p>
 <div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 1.6s both">
-<a href="#apply" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 30px; background: #4FA3D9; color: #0E1E3A; font-weight: 700; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 30px -10px rgba(168,232,255,.7)"><span style="position: relative; z-index: 1">応募する</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative; z-index: 1"><path d="M3 9h12M10 4l5 5-5 5"></path></svg><span aria-hidden="true" style="position: absolute; top: -10%; bottom: -10%; left: -70%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-20deg); animation: sheen 5s cubic-bezier(.4,0,.2,1) 2.4s infinite"></span></a>
-<a href="#jobs" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border: 1px solid rgba(200,212,227,.45); color: #EEF3FA; border-radius: 999px; text-decoration: none; backdrop-filter: blur(6px); background: rgba(14,44,96,.35)"><span class="fx">募集要項を<wbr>見る</span></a>
+<a href="#apply" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 30px; background: #4FA3D9; color: #0E1E3A; font-weight: 700; border-radius: 2px; text-decoration: none; box-shadow: 0 10px 30px -10px rgba(168,232,255,.7)"><span style="position: relative; z-index: 1">応募する</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative; z-index: 1"><path d="M3 9h12M10 4l5 5-5 5"></path></svg><span aria-hidden="true" style="position: absolute; top: -10%; bottom: -10%; left: -70%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-20deg); animation: sheen 5s cubic-bezier(.4,0,.2,1) 2.4s infinite"></span></a>
+<a href="#jobs" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border: 1px solid rgba(200,212,227,.45); color: #EEF3FA; border-radius: 2px; text-decoration: none; backdrop-filter: blur(6px); background: rgba(14,44,96,.35)"><span class="fx">募集要項を<wbr>見る</span></a>
 </div>
 </div>
 <div class="f-tr f-s" style="position: absolute; right: 5%; bottom: 48px; width: min(360px, 90%); box-sizing: border-box; padding: 20px 24px; background: linear-gradient(155deg, rgba(28,62,120,.72), rgba(14,44,96,.6)); border: 1px solid rgba(143,191,227,.28); backdrop-filter: blur(10px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8)">
