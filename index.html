@@ -276,9 +276,9 @@ textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:
 .smap a.h{font-size:15px;font-weight:700;color:#FFFFFF}
 .smap a:hover{color:#8FD0F5;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:900px){.smap{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px!important}.smap a{padding:8px 0}.smap ul{margin-top:4px}}
-.top-hd{position:fixed;left:0;right:0;top:0;z-index:50;box-sizing:border-box;display:flex;gap:16px 32px;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(9,34,78,.94);border-bottom:1px solid rgba(143,191,227,.25)}
+.top-hd{position:fixed;left:0;right:0;top:0;z-index:50;box-sizing:border-box;display:flex;gap:16px 32px;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(9,34,78,.985);border-bottom:1px solid rgba(143,191,227,.25)}
 #ob,#compare,#base,#news,#contact,#biz-form{scroll-margin-top:88px}
-.win-still.hero-im,.film-in .hero-im{position:absolute;inset:auto;right:0;bottom:70px;width:auto;height:calc((100% - 162px)/.757);max-width:none;max-height:65vw;object-fit:fill;object-position:0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.win-still.hero-im,.film-in .hero-im{position:absolute;inset:auto;right:0;bottom:70px;width:auto;height:calc((100% - 162px)/.757);max-width:none;max-height:65vw;object-fit:fill;object-position:0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
 .film-in .hero-im{bottom:calc(170px - max(100vh,700px) + 100vh - 100px);height:calc((max(100vh,700px) - 162px)/.757)}
 .win-hero .hero-copy{top:min(23%,200px)!important}
 .sky{--k:.62;position:relative;height:760px;overflow:hidden;background:#0B2756;color:#FFFFFF}
@@ -331,12 +331,17 @@ textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:
 .ob-g h4{margin:26px 0 12px;font-size:20px;line-height:1.55;font-weight:900;color:#0B2756}
 .ob-g p{margin:0;font-size:15px;line-height:1.95;color:#2E4260}
 @media (min-width:721px) and (max-width:1180px){.ob-g{grid-template-columns:1fr}.ob-g>div{display:grid;grid-template-columns:100px 1fr;gap:0 28px}.ob-g .ob-i{grid-row:1/3}.ob-g h4{margin-top:4px}.cq-r{grid-template-columns:170px minmax(0,.86fr) minmax(0,1.14fr)}.cq .k{gap:10px;font-size:14px}.cq .k i{width:44px;height:44px}.cq-r>span{padding:24px 18px}}
+.hs-sc,.hs-ln{display:none}
 @media (max-width:900px){
+.hs-sc,.hs-ln{display:block}
 .top-hd{padding:12px 20px!important}
 .logo-img{height:32px!important}
-.win.win-hero,.pf-on .win.win-hero{--h:max(430px,118vw);height:auto!important;min-height:max(100svh,calc(var(--h)*.757 + 410px))!important;padding-bottom:calc(70px + var(--h)*.757 + 18px)!important;box-sizing:border-box;background:linear-gradient(180deg,#0B2756 30%,#2A527F)!important}
+.win.win-hero,.pf-on .win.win-hero{--h:max(430px,118vw);--x:-69.5%;--q:0;height:auto!important;min-height:max(100svh,calc(var(--h) + 390px))!important;padding-bottom:calc(74px + var(--h))!important;box-sizing:border-box;isolation:isolate;background:linear-gradient(180deg,#0B2756 30%,#2A527F)!important}
 .pf-on .win-hero .win-still{display:block}
-.win-still.hero-im{right:auto;left:50%;height:var(--h);max-height:none;transform:translateX(-69.5%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}
+.win-still.hero-im{right:auto;left:50%;height:var(--h);max-height:none;transform-origin:69.5% 97%;transform:translate3d(var(--x),0,0) scale(calc(1 + var(--q)*.24));will-change:transform;-webkit-mask-image:linear-gradient(180deg,transparent,#000 7%);mask-image:linear-gradient(180deg,transparent,#000 7%)}
+.hs-sc{position:absolute;left:0;right:0;bottom:70px;height:calc(var(--q)*var(--h)*1.05);pointer-events:none;background:linear-gradient(180deg,#2F8FD0,#0F4C8C);mix-blend-mode:color}
+.hs-ln{position:absolute;left:0;right:0;bottom:calc(70px + var(--q)*var(--h)*1.05);height:3px;pointer-events:none;background:#BDE6FF;box-shadow:0 0 18px 5px rgba(127,211,255,.85),0 0 60px 18px rgba(79,163,217,.5);opacity:calc(min(1,var(--q)*14)*min(1,(1 - var(--q))*6))}
+.win-hero .hero-copy{transform:translate3d(0,calc(var(--q)*-70px),0);opacity:calc(1.25 - var(--q)*2.2)}
 .film-in .hero-im{display:none}
 .hs-l{display:none}
 .win-hero .hero-copy{position:relative!important;top:auto!important;left:auto!important;right:auto!important;padding:92px 5% 0!important}
@@ -353,6 +358,7 @@ textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:
 .ob-x{padding:48px 20px 0}
 .ob-g{margin-top:44px;padding:0 20px}
 }
+@media (min-width:721px) and (max-width:900px){.win.win-hero,.pf-on .win.win-hero{--h:88vw;--x:0px}.win-still.hero-im{left:auto;right:0}}
 @media (max-width:720px){
 .ob-g{grid-template-columns:1fr;gap:16px}
 .ob-g>div{padding:28px 24px}
@@ -412,7 +418,7 @@ header>a{min-width:0}
 <a href="#top" class="logo-a" style="display: block; line-height: 0"><img class="logo-img" src="assets/logo-w.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73" style="display: block; height: 40px; width: auto"></a>
 <nav aria-label="メイン" class="gnav on-dark">
 <a href="index.html" aria-current="page">トップ</a>
-<a href="index.html#strength">強み</a>
+<a href="index.html#strength">SDJの<wbr>強み</a>
 <a href="company.html">会社情報</a>
 <a href="faq.html">よく<wbr>ある<wbr>質問</a>
 <a href="recruit.html" class="rc">採用情報</a>
@@ -425,7 +431,7 @@ header>a{min-width:0}
 <button type="button" class="dr-x" aria-label="メニューを閉じる"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"></path></svg></button>
 <nav aria-label="スマホ用メニュー" class="gnav">
 <a href="index.html" aria-current="page">トップ</a>
-<a href="index.html#strength">強み</a>
+<a href="index.html#strength">SDJの強み</a>
 <a href="company.html">会社情報</a>
 <a href="faq.html">よくある質問</a>
 <a href="recruit.html" class="rc">採用情報</a>
@@ -438,7 +444,7 @@ header>a{min-width:0}
 <div class="film-cam">
 <div class="film-floor"></div>
 <div class="film-ring">
-<div class="film-panel"><div class="film-in"><img class="hero-im" src="assets/hero-team.jpg" alt="" width="2000" height="1414"></div><div class="film-shade"></div></div>
+<div class="film-panel"><div class="film-in"><img class="hero-im" src="assets/hero-lobby.jpg" alt="" width="1312" height="928"></div><div class="film-shade"></div></div>
 <div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
 <div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
 <div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
@@ -451,8 +457,9 @@ header>a{min-width:0}
 </div>
 
 <section id="top" class="win win-hero" style="position: relative; height: 940px; overflow: hidden; background: #0B2756; color: #FFFFFF">
-<img class="win-still hero-im" src="assets/hero-team.jpg" alt="打ち合わせをする3人の保安スタッフ" width="2000" height="1414">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,34,78,.7) 0%, rgba(9,34,78,.4) 34%, rgba(9,34,78,0) 54%)" class="hs-l"></div>
+<img class="win-still hero-im" src="assets/hero-lobby.jpg" alt="空港のロビーで話す3人の保安スタッフ" width="1312" height="928">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,34,78,.9) 0%, rgba(9,34,78,.74) 34%, rgba(9,34,78,0) 60%)" class="hs-l"></div>
+<div class="hs-sc" aria-hidden="true"></div><div class="hs-ln" aria-hidden="true"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,34,78,.7) 0%, rgba(9,34,78,0) 14%)"></div>
 <div aria-hidden="true" class="grid-bg" style="position: absolute; inset: 0; opacity: .8"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 102%; height: 140px; background: linear-gradient(180deg, rgba(79,163,217,0), rgba(79,163,217,.16) 85%, rgba(143,191,227,.9) 100%); opacity: 0; animation: scanDown 7s cubic-bezier(.45,0,.2,1) 1.4s infinite"></div>
@@ -836,7 +843,7 @@ header>a{min-width:0}
 <div style="margin-top: 48px; padding: 44px 5% 0; border-top: 1px solid #1C2C44; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
 <nav aria-label="サイトマップ" class="smap">
 <div><a class="h" href="index.html">トップ</a><ul><li><a href="index.html#issue">求められている<wbr>こと</a></li><li><a href="index.html#service">業務の<wbr>範囲</a></li><li><a href="index.html#news">お知らせ</a></li></ul></div>
-<div><a class="h" href="index.html#strength">強み</a><ul><li><a href="index.html#ob">警察OBに<wbr>よる<wbr>指導</a></li><li><a href="index.html#compare">大手との<wbr>違い</a></li><li><a href="index.html#base">石垣島の<wbr>拠点</a></li></ul></div>
+<div><a class="h" href="index.html#strength">SDJの<wbr>強み</a><ul><li><a href="index.html#ob">警察OBに<wbr>よる<wbr>指導</a></li><li><a href="index.html#compare">大手との<wbr>違い</a></li><li><a href="index.html#base">石垣島の<wbr>拠点</a></li></ul></div>
 <div><a class="h" href="company.html">会社情報</a><ul><li><a href="company.html#h-msg">役員メッセージ</a></li><li><a href="company.html#h-prof">会社概要</a></li><li><a href="company.html#h-base">拠点</a></li></ul></div>
 <div><a class="h" href="recruit.html">採用情報</a><ul><li><a href="recruit.html#training">研修と<wbr>資格</a></li><li><a href="recruit.html#benefit">待遇・<wbr>制度</a></li><li><a href="recruit.html#day">保安検査員の<wbr>1日</a></li><li><a href="recruit.html#jobs">募集要項</a></li><li><a href="recruit.html#apply">応募する</a></li></ul></div>
 <div><a class="h" href="index.html#contact">お問い合わせ</a><ul><li><a href="index.html#biz-form">業務の<wbr>ご相談</a></li><li><a href="faq.html">よく<wbr>ある<wbr>質問</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
@@ -913,14 +920,18 @@ header>a{min-width:0}
   function skyRun(root) {
   var sk = root.querySelector('.sky');
   if (!sk || window.innerHeight >= 1500) return null;
-  var cur = -1, raf = 0, alive = true;
+  var cur = -1, raf = 0, alive = true, he = root.querySelector('.win-hero'), hq = 0;
+  function heroWant() { if (!he || window.innerWidth > 900) return 0; return Math.max(0, Math.min(1, -he.getBoundingClientRect().top / (he.offsetHeight * 0.62))); }
   function want() { var r = sk.getBoundingClientRect(), vh = window.innerHeight; return Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))); }
   function tick() {
     raf = 0; if (!alive) return;
     var w = want(), g = w - cur;
     cur = cur < 0 || Math.abs(g) < 0.0006 ? w : cur + g * 0.12;
     sk.style.setProperty('--k', cur.toFixed(4));
-    if (cur !== w) req();
+    var h = heroWant(), d = h - hq;
+    hq = Math.abs(d) < 0.0006 ? h : hq + d * 0.16;
+    if (he) he.style.setProperty('--q', hq.toFixed(4));
+    if (cur !== w || hq !== h) req();
   }
   function req() { if (!raf && alive) raf = requestAnimationFrame(tick); }
   window.addEventListener('scroll', req, { passive: true });

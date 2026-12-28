@@ -106,6 +106,17 @@ textarea.ap-in{height:96px;padding-top:10px;resize:vertical}
 .smap a:hover{color:#8FD0F5;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:900px){.smap{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px!important}.smap a{padding:8px 0}.smap ul{margin-top:4px}}
 section[id]{scroll-margin-top:84px}
+@media (max-width:900px){
+.rh{height:auto!important;display:flex;flex-direction:column}
+.rh>.rh-s{display:none}
+.rh>.rh-t{order:1;position:relative!important;left:auto!important;top:auto!important;width:auto!important;padding:36px 24px 20px}
+.rh-t p{margin-top:16px!important;font-size:15px!important;line-height:1.85!important}
+.rh-t p+div{margin-top:20px!important;gap:10px!important;flex-wrap:nowrap!important}
+.rh-t a{min-height:50px!important;padding:0 20px!important;font-size:14px;white-space:nowrap}
+.rh>canvas{order:2;position:relative!important;inset:auto!important;height:clamp(340px,72vw,600px)!important;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%);mask-image:linear-gradient(180deg,transparent,#000 14%)}
+.rh>.f-s{order:3;position:relative!important;right:auto!important;bottom:auto!important;width:auto!important;margin:12px 24px 36px}
+}
+@media (max-width:350px){.rh-t p+div{flex-wrap:wrap!important}}
 .day{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none}
 .day li{position:relative;padding-right:56px}
 .day li:last-child{padding-right:0}
@@ -164,7 +175,7 @@ header>a{min-width:0}
 <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none"><img class="rec-logo" src="assets/logo.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73" style="display: block; height: 40px; width: auto"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .16em; color: #1E6CA6">RECRUIT</span></a>
 <nav aria-label="メイン" class="gnav">
 <a href="index.html">トップ</a>
-<a href="index.html#strength">強み</a>
+<a href="index.html#strength">SDJの<wbr>強み</a>
 <a href="company.html">会社情報</a>
 <a href="faq.html">よく<wbr>ある<wbr>質問</a>
 <a href="recruit.html" class="rc" aria-current="page">採用情報</a>
@@ -177,7 +188,7 @@ header>a{min-width:0}
 <button type="button" class="dr-x" aria-label="メニューを閉じる"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"></path></svg></button>
 <nav aria-label="スマホ用メニュー" class="gnav">
 <a href="index.html">トップ</a>
-<a href="index.html#strength">強み</a>
+<a href="index.html#strength">SDJの強み</a>
 <a href="company.html">会社情報</a>
 <a href="faq.html">よくある質問</a>
 <a href="recruit.html" class="rc" aria-current="page">採用情報</a>
@@ -186,11 +197,11 @@ header>a{min-width:0}
 </div>
 
 
-<section aria-labelledby="rec-hero-title" id="rec-hero" style="position: relative; height: 860px; overflow: hidden; background: #071C42; color: #EEF3FA">
+<section class="rh" aria-labelledby="rec-hero-title" id="rec-hero" style="position: relative; height: 860px; overflow: hidden; background: #071C42; color: #EEF3FA">
 <canvas id="corridor" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #071C42"></canvas>
-<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7,28,66,.9) 0%, rgba(7,28,66,.72) 34%, rgba(7,28,66,.12) 62%, rgba(7,28,66,0) 100%)"></div>
-<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px)"></div>
-<div style="position: absolute; left: 5%; top: 130px; width: min(740px, 90%)">
+<div class="rh-s" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7,28,66,.9) 0%, rgba(7,28,66,.72) 34%, rgba(7,28,66,.12) 62%, rgba(7,28,66,0) 100%)"></div>
+<div class="rh-s" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px)"></div>
+<div class="rh-t" style="position: absolute; left: 5%; top: 130px; width: min(740px, 90%)">
 <h1 id="rec-hero-title" aria-label="ゲートの内側へ。空の玄関口を守る仕事" style="margin: 0; font-size: clamp(36px, 4vw, 58px); line-height: 1.32; font-weight: 900; letter-spacing: .01em">
 <span aria-hidden="true" style="display: block"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.300s both">ゲ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.345s both">ー</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.390s both">ト</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.435s both">の</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.480s both">内</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.525s both">側</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.570s both">へ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.615s both">。</span></span>
 <span aria-hidden="true" style="display: block"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.660s both">空</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.705s both">の</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.750s both">玄</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.795s both">関</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.840s both">口</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.885s both">を</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.930s both">守</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 0.975s both">る</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.020s both">仕</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.065s both">事</span></span>
@@ -352,7 +363,7 @@ header>a{min-width:0}
 <footer style="padding: 48px 40px 32px; background: #071C42; color: #C8D4E3; font-size: 13px">
 <nav aria-label="サイトマップ" class="smap">
 <div><a class="h" href="index.html">トップ</a><ul><li><a href="index.html#issue">求められている<wbr>こと</a></li><li><a href="index.html#service">業務の<wbr>範囲</a></li><li><a href="index.html#news">お知らせ</a></li></ul></div>
-<div><a class="h" href="index.html#strength">強み</a><ul><li><a href="index.html#ob">警察OBに<wbr>よる<wbr>指導</a></li><li><a href="index.html#compare">大手との<wbr>違い</a></li><li><a href="index.html#base">石垣島の<wbr>拠点</a></li></ul></div>
+<div><a class="h" href="index.html#strength">SDJの<wbr>強み</a><ul><li><a href="index.html#ob">警察OBに<wbr>よる<wbr>指導</a></li><li><a href="index.html#compare">大手との<wbr>違い</a></li><li><a href="index.html#base">石垣島の<wbr>拠点</a></li></ul></div>
 <div><a class="h" href="company.html">会社情報</a><ul><li><a href="company.html#h-msg">役員メッセージ</a></li><li><a href="company.html#h-prof">会社概要</a></li><li><a href="company.html#h-base">拠点</a></li></ul></div>
 <div><a class="h" href="recruit.html">採用情報</a><ul><li><a href="recruit.html#training">研修と<wbr>資格</a></li><li><a href="recruit.html#benefit">待遇・<wbr>制度</a></li><li><a href="recruit.html#day">保安検査員の<wbr>1日</a></li><li><a href="recruit.html#jobs">募集要項</a></li><li><a href="recruit.html#apply">応募する</a></li></ul></div>
 <div><a class="h" href="index.html#contact">お問い合わせ</a><ul><li><a href="index.html#biz-form">業務の<wbr>ご相談</a></li><li><a href="faq.html">よく<wbr>ある<wbr>質問</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
@@ -457,7 +468,7 @@ frame(now, still) {
   this.cmx += (this.mx - this.cmx) * 0.05; this.cmy += (this.my - this.cmy) * 0.05;
   const cx = this.cmx * 1.8 + Math.sin(t * 0.33) * 0.14;
   const cy = 1.9 - this.cmy * 0.6 + Math.sin(t * 0.6) * 0.05;
-  const F = H * 0.95, HZ = H * 0.47, FAR = 112, CX = W * this.CXR;
+  const F = H * 0.95, HZ = H * 0.47, FAR = 112, CX = W * (W <= 900 ? 0.5 : this.CXR);
   const P = (x, y, z) => { const dz = z - cz; if (dz < 0.25) return null; const k = F / dz; return [CX + (x - cx) * k, HZ - (y - cy) * k, k, dz]; };
   const fog = (dz) => Math.pow(Math.max(0, 1 - dz / FAR), 1.35);
   ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);

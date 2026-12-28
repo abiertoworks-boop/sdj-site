@@ -41,9 +41,34 @@ body{margin:0;background:#FFFFFF}
 .msg .nm b{display:block;margin-top:4px;font-size:22px;color:#17273D}
 .msg .lead{margin:0 0 26px;font-size:clamp(20px,1.8vw,26px);line-height:1.7;font-weight:900}
 .msg p.b{margin:0 0 16px;font-size:16px;line-height:2.05;color:#2E4260}
-.qual{margin:28px 0 0;padding:20px 24px;background:#F3F6FA;border-left:3px solid #4FA3D9}
-.qual h3{margin:0 0 8px;font-size:14px}
-.qual ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.9;color:#2E4260}
+.qual{margin:36px 0 0}
+.qual h3{margin:0 0 14px;font-size:16px;color:#0B2756}
+.qual ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.qual li{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 14px 22px;border-radius:16px;background:linear-gradient(160deg,#E6F2FC,#F6FAFE);font-size:14px;line-height:1.6;font-weight:700;text-align:center;color:#0B2756}
+.qual li i{display:flex;flex:none;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(145deg,#1E6CA6,#0B2756);color:#FFFFFF;box-shadow:0 0 0 5px #FFFFFF,0 8px 20px rgba(11,39,86,.18)}
+.ph.wide{grid-template-columns:1fr;min-height:0}
+.ph.wide .im{order:-1;min-height:0;height:clamp(200px,18vw,400px)}
+.ph.wide .im::after{background:linear-gradient(0deg,#0B2756 0%,rgba(11,39,86,0) 42%)}
+.ph.wide .tx{padding-top:36px;padding-bottom:56px}
+.gnav{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:center;font-size:14px}
+.gnav a{color:#17273D;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.gnav a:hover,.gnav a[aria-current="page"]{color:#17273D;border-bottom-color:#4FA3D9}
+.gnav a.rc{padding:11px 22px;border:0;border-radius:999px;background:#0E1E3A;color:#FFFFFF;font-weight:700}
+.gnav a.rc:hover{background:#1E6CA6;color:#FFFFFF}
+.gnav.on-dark a,.gnav.on-dark a:hover{color:#EEF3FA}
+.gnav.on-dark a.rc{background:#FFFFFF;color:#0B2756}
+.gnav.on-dark a.rc:hover{background:#D9E9F6;color:#0B2756}
+.sns-i{display:flex!important;flex-wrap:nowrap!important;gap:12px!important}
+.sns-i a{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid rgba(200,212,227,.45);border-radius:50%;color:#FFFFFF!important;text-decoration:none;transition:background .25s,color .25s}
+.sns-i a:hover,.sns-i a:focus-visible{background:#FFFFFF;color:#0B2756!important}
+.smap{display:grid!important;grid-template-columns:repeat(5,minmax(0,auto));gap:32px 40px!important;justify-content:space-between;width:100%;max-width:1200px;margin:0 auto 44px;padding-bottom:44px;border-bottom:1px solid rgba(143,191,227,.22);font-size:13px;line-height:1.6;box-sizing:border-box}
+.smap ul{margin:14px 0 0;padding:0;list-style:none}
+.smap li{margin:0}
+.smap a{display:inline-block;padding:6px 0;color:#C8D4E3;text-decoration:none}
+.smap a.h{font-size:15px;font-weight:700;color:#FFFFFF}
+.smap a:hover{color:#8FD0F5;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.smap{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px!important}.smap a{padding:8px 0}.smap ul{margin-top:4px}}
+@media (max-width:900px){.qual ul{grid-template-columns:1fr}.qual li{flex-direction:row;padding:16px 18px;text-align:left}.qual li i{width:48px;height:48px}.ph.wide .im{height:220px}.ph.wide .im img{object-position:56% 50%!important}.ph.wide .tx{padding:28px 20px 40px}}
 .tb{margin:36px 0 0;border-top:2px solid #17273D}
 .tb .r{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px 32px;padding:22px 0;border-bottom:1px solid #DDE4EE;font-size:15px;line-height:1.9}
 .tb .r>div:first-child{font-weight:700;color:#17273D}
@@ -87,24 +112,6 @@ body{margin:0;background:#FFFFFF}
 .pv h3{margin:44px 0 12px;font-size:19px}
 .pv p,.pv li{font-size:15px;line-height:2;color:#2E4260}
 .pv ol,.pv ul{margin:0;padding-left:1.4em}
-.gnav{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:center;font-size:14px}
-.gnav a{color:#17273D;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
-.gnav a:hover,.gnav a[aria-current="page"]{color:#17273D;border-bottom-color:#4FA3D9}
-.gnav a.rc{padding:11px 22px;border:0;border-radius:999px;background:#0E1E3A;color:#FFFFFF;font-weight:700}
-.gnav a.rc:hover{background:#1E6CA6;color:#FFFFFF}
-.gnav.on-dark a,.gnav.on-dark a:hover{color:#EEF3FA}
-.gnav.on-dark a.rc{background:#FFFFFF;color:#0B2756}
-.gnav.on-dark a.rc:hover{background:#D9E9F6;color:#0B2756}
-.sns-i{display:flex!important;flex-wrap:nowrap!important;gap:12px!important}
-.sns-i a{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid rgba(200,212,227,.45);border-radius:50%;color:#FFFFFF!important;text-decoration:none;transition:background .25s,color .25s}
-.sns-i a:hover,.sns-i a:focus-visible{background:#FFFFFF;color:#0B2756!important}
-.smap{display:grid!important;grid-template-columns:repeat(5,minmax(0,auto));gap:32px 40px!important;justify-content:space-between;width:100%;max-width:1200px;margin:0 auto 44px;padding-bottom:44px;border-bottom:1px solid rgba(143,191,227,.22);font-size:13px;line-height:1.6;box-sizing:border-box}
-.smap ul{margin:14px 0 0;padding:0;list-style:none}
-.smap li{margin:0}
-.smap a{display:inline-block;padding:6px 0;color:#C8D4E3;text-decoration:none}
-.smap a.h{font-size:15px;font-weight:700;color:#FFFFFF}
-.smap a:hover{color:#8FD0F5;text-decoration:underline;text-underline-offset:4px}
-@media (max-width:900px){.smap{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px!important}.smap a{padding:8px 0}.smap ul{margin-top:4px}}
 @media (max-width:900px){
 .hd{padding:14px 20px}.hd .logo img{height:30px}
 .ph{grid-template-columns:1fr}
@@ -158,7 +165,7 @@ header>a{min-width:0}
 <a class="logo" href="index.html"><img src="assets/logo.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73"></a>
 <nav aria-label="メイン" class="gnav">
 <a href="index.html">トップ</a>
-<a href="index.html#strength">強み</a>
+<a href="index.html#strength">SDJの<wbr>強み</a>
 <a href="company.html">会社情報</a>
 <a href="faq.html">よく<wbr>ある<wbr>質問</a>
 <a href="recruit.html" class="rc">採用情報</a>
@@ -171,7 +178,7 @@ header>a{min-width:0}
 <button type="button" class="dr-x" aria-label="メニューを閉じる"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"></path></svg></button>
 <nav aria-label="スマホ用メニュー" class="gnav">
 <a href="index.html">トップ</a>
-<a href="index.html#strength">強み</a>
+<a href="index.html#strength">SDJの強み</a>
 <a href="company.html">会社情報</a>
 <a href="faq.html">よくある質問</a>
 <a href="recruit.html" class="rc">採用情報</a>
@@ -210,7 +217,7 @@ header>a{min-width:0}
 <footer class="ft">
 <nav aria-label="サイトマップ" class="smap">
 <div><a class="h" href="index.html">トップ</a><ul><li><a href="index.html#issue">求められている<wbr>こと</a></li><li><a href="index.html#service">業務の<wbr>範囲</a></li><li><a href="index.html#news">お知らせ</a></li></ul></div>
-<div><a class="h" href="index.html#strength">強み</a><ul><li><a href="index.html#ob">警察OBに<wbr>よる<wbr>指導</a></li><li><a href="index.html#compare">大手との<wbr>違い</a></li><li><a href="index.html#base">石垣島の<wbr>拠点</a></li></ul></div>
+<div><a class="h" href="index.html#strength">SDJの<wbr>強み</a><ul><li><a href="index.html#ob">警察OBに<wbr>よる<wbr>指導</a></li><li><a href="index.html#compare">大手との<wbr>違い</a></li><li><a href="index.html#base">石垣島の<wbr>拠点</a></li></ul></div>
 <div><a class="h" href="company.html">会社情報</a><ul><li><a href="company.html#h-msg">役員メッセージ</a></li><li><a href="company.html#h-prof">会社概要</a></li><li><a href="company.html#h-base">拠点</a></li></ul></div>
 <div><a class="h" href="recruit.html">採用情報</a><ul><li><a href="recruit.html#training">研修と<wbr>資格</a></li><li><a href="recruit.html#benefit">待遇・<wbr>制度</a></li><li><a href="recruit.html#day">保安検査員の<wbr>1日</a></li><li><a href="recruit.html#jobs">募集要項</a></li><li><a href="recruit.html#apply">応募する</a></li></ul></div>
 <div><a class="h" href="index.html#contact">お問い合わせ</a><ul><li><a href="index.html#biz-form">業務の<wbr>ご相談</a></li><li><a href="faq.html">よく<wbr>ある<wbr>質問</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
