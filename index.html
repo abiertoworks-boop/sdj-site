@@ -194,7 +194,7 @@ select.bf-in{appearance:auto}
 textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:10px}
 .bf-ok{display:flex;gap:10px;align-items:center;margin-top:28px;font-size:14px;color:#44566F}
 .bf-ok input{width:18px;height:18px;accent-color:#0E1E3A}
-.bf-send{margin-top:24px;display:inline-flex;gap:14px;align-items:center;min-height:54px;padding:0 36px;border:0;border-radius: 2px;background:#0E1E3A;color:#FFFFFF;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.bf-send{margin-top:24px;display:inline-flex;gap:14px;align-items:center;min-height:54px;padding:0 36px;border:0;border-radius: 10px;background:#0E1E3A;color:#FFFFFF;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .bf-send:hover{background:#1E6CA6}
 .bf-note{margin:18px 0 0;font-size:12px;color:#5E6F86}
 .ft-nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
@@ -210,7 +210,7 @@ textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:
 .gnav{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:center;font-size:14px}
 .gnav a{color:#17273D;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .gnav a:hover,.gnav a[aria-current="page"]{color:#17273D;border-bottom-color:#4FA3D9}
-.gnav a.rc{padding:11px 22px;border:0;border-radius:2px;background:#0E1E3A;color:#FFFFFF;font-weight:700}
+.gnav a.rc{padding:11px 22px;border:0;border-radius:10px;background:#0E1E3A;color:#FFFFFF;font-weight:700}
 .gnav a.rc:hover{background:#1E6CA6;color:#FFFFFF}
 .gnav.on-dark a,.gnav.on-dark a:hover{color:#EEF3FA}
 .gnav.on-dark a.rc{background:#FFFFFF;color:#0B2756}
@@ -320,7 +320,7 @@ textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:
 .ob-m{position:relative;min-height:600px;overflow:hidden}
 .ob-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
 .ob-x{padding:96px 5% 84px 64px}
-.ob-l{display:inline-block;margin:0 0 22px;padding:7px 18px;border-radius: 2px;background:#0B2756;color:#FFFFFF;font-size:14px;font-weight:700}
+.ob-l{display:inline-block;margin:0 0 22px;padding:7px 18px;border-radius: 10px;background:#0B2756;color:#FFFFFF;font-size:14px;font-weight:700}
 .ob-x h3{margin:0;font-size:clamp(28px,3.2vw,46px);line-height:1.4;font-weight:900;color:#0B2756}
 .ob-x .ob-s{margin:24px 0 28px;font-size:clamp(17px,1.4vw,20px);line-height:1.8;font-weight:700;color:#1E6CA6}
 .ob-x p{margin:0 0 16px;font-size:16px;line-height:2;color:#2E4260}
@@ -382,18 +382,17 @@ textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:
 @media (max-width:389px){.hero-copy .hero-b a{flex:none;padding:0 14px!important;font-size:13px!important}.hero-copy .hero-b a svg{margin-left:4px!important}}
 @media (max-width:350px){.hero-copy .hero-b{flex-wrap:wrap!important}}
 /* flat */
-.gnav a.rc,.dr .gnav a.rc,.dr .gnav a.rc:hover,.bf-send,.btn-sheen{border-radius:2px!important}
+.gnav a.rc,.dr .gnav a.rc,.dr .gnav a.rc:hover,.bf-send,.btn-sheen{border-radius:10px!important}
+form button{border-radius:10px!important}
 .sns-i{gap:6px!important}
 .sns-i a{border:0!important;border-radius:0!important}
 .sns-i a svg{width:24px;height:24px}
 .sns-i a:hover,.sns-i a:focus-visible{background:transparent!important;color:#8FD0F5!important}
+.ticket{border-radius:28px;overflow:hidden}
 .vs-i{align-items:flex-end}
 .vs-i span{width:auto;height:auto;border-radius:0;background:none;box-shadow:none;color:#8FD0F5}
 .vs-i span svg{width:84px;height:84px}
 .vs-i .vs-n{font-size:64px;line-height:.9}
-.cq .k i{width:auto;height:auto;border-radius:0;background:none}
-.cq .k i svg{width:42px;height:42px}
-.cq-h .o,.cq-h .u,.cq .last .o,.cq .last .u,.cq::after{border-radius:0}
 .ob-l{padding:0;border-radius:0;background:none}
 .ob-x p.ob-l{color:#1E6CA6;font-size:16px}
 .ob-g{gap:0;padding:0 5%}
@@ -408,7 +407,6 @@ textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:
 .ob-g>div,.ob-g>div:first-child,.ob-g>div:last-child{padding:28px 0;border-left:0;border-top:1px solid #C9D9EA}
 .ob-i,.vs-i span{width:auto;height:auto}
 .ob-i svg{width:64px;height:64px}.vs-i span svg{width:68px;height:68px}
-.cq-r{border-radius:0}.cq .k i{width:auto;height:auto}
 }
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 .mb,.edge,.dr,.dr-bg{display:none}
@@ -419,7 +417,7 @@ header>a{min-width:0}
 .mb{display:inline-flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;margin:-6px -10px -6px auto;padding:0;border:0;background:transparent;color:#17273D;cursor:pointer}
 .mb.w{color:#FFFFFF}
 .edge{display:flex;position:fixed;right:0;top:56%;z-index:60;align-items:center;justify-content:flex-end;width:36px;height:96px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.edge span{display:flex;align-items:center;justify-content:center;width:18px;height:76px;border-radius:0;background:#0E1E3A;color:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 6px 18px rgba(8,32,74,.35)}
+.edge span{display:flex;align-items:center;justify-content:center;width:18px;height:76px;border-radius:12px 0 0 12px;background:#0E1E3A;color:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 6px 18px rgba(8,32,74,.35)}
 .dr-bg{display:block;position:fixed;inset:0;z-index:70;background:rgba(7,28,66,.62);opacity:0;visibility:hidden;touch-action:none}
 .dr{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:71;flex-direction:column;width:min(82vw,340px);box-sizing:border-box;padding:18px 24px calc(28px + env(safe-area-inset-bottom));background:#0B2756;color:#FFFFFF;font-family:'Noto Sans JP',sans-serif;transform:translateX(100%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 .dr.mv,.dr-bg.mv,.dr.op,.dr-bg.op{visibility:visible}
@@ -430,7 +428,7 @@ header>a{min-width:0}
 .dr .gnav a,.dr .gnav a:hover{display:flex;align-items:center;justify-content:space-between;padding:19px 2px;border:0;border-bottom:1px solid rgba(143,191,227,.28);border-radius:0;color:#FFFFFF;font-weight:700}
 .dr .gnav a::after{content:"";width:8px;height:8px;border-top:2px solid #8FBFE3;border-right:2px solid #8FBFE3;transform:rotate(45deg)}
 .dr .gnav a[aria-current="page"]{color:#8FD0F5}
-.dr .gnav a.rc,.dr .gnav a.rc:hover{margin-top:24px;padding:17px 24px;border:0;border-radius:2px;background:#FFFFFF;color:#0B2756}
+.dr .gnav a.rc,.dr .gnav a.rc:hover{margin-top:24px;padding:17px 24px;border:0;border-radius:10px;background:#FFFFFF;color:#0B2756}
 .dr .gnav a.rc::after{border-color:#0B2756}
 .dr .sns-i{margin-top:auto;padding-top:32px}
 .mb:focus-visible,.edge:focus-visible,.dr a:focus-visible,.dr-x:focus-visible{outline:3px solid #7FD3FF;outline-offset:2px}
@@ -503,8 +501,8 @@ header>a{min-width:0}
 <p class="sub-en" style="margin: 30px 0 0; display: flex; align-items: center; gap: 18px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(14px, 1.3vw, 19px); font-weight: 700; letter-spacing: .42em; color: #BFE0F7; text-shadow: 0 1px 8px rgba(6,14,26,.9); animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2s both">ONE LEVEL OF SECURITY<span class="tag-line" aria-hidden="true" style="flex: 0 0 72px; height: 1px; background: #8FBFE3"></span></p>
 <p class="hero-p" style="margin: 28px 0 0; max-width: 30em; font-size: 17px; line-height: 2; color: #DCE5F1; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.2s both">石垣空港で、<wbr>旅客と<wbr>手荷物の<wbr>安全を<wbr>確かめる。<br>空の<wbr>玄関口を<wbr>守る、<wbr>保安検査の<wbr>専門チームです。</p>
 <div class="hero-b" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.4s both">
-<a href="#contact" class="btn-sheen" data-mag style="display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 34px; background: #4FA3D9; color: #06101E; font-weight: 700; font-size: 16px; border-radius: 2px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">業務の<wbr>ご相談</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
-<a href="recruit.html" data-mag style="background: #FFFFFF; color: #0B2756; border: 0; font-weight: 700; display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; font-size: 16px; border-radius: 2px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">採用情報を<wbr>見る</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-left: 12px"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
+<a href="#contact" class="btn-sheen" data-mag style="display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 34px; background: #4FA3D9; color: #06101E; font-weight: 700; font-size: 16px; border-radius: 10px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">業務の<wbr>ご相談</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
+<a href="recruit.html" data-mag style="background: #FFFFFF; color: #0B2756; border: 0; font-weight: 700; display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; font-size: 16px; border-radius: 10px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">採用情報を<wbr>見る</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-left: 12px"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
 </div>
 </div>
 
@@ -732,10 +730,10 @@ header>a{min-width:0}
 <h4 class="cp-t">規模の<wbr>大きな<wbr>会社と、<br>どう<wbr>違うのか。</h4>
 <div class="cq" role="table" aria-label="全国規模の警備会社とSDJの違い">
 <div class="cq-r cq-h" role="row"><span role="columnheader" class="k" aria-label="比較の項目"></span><span role="columnheader" class="o">全国規模の<wbr>警備会社</span><span role="columnheader" class="u"><img src="assets/logo-w.png" alt="SDJ セーフティディフェンスジャパン" width="502" height="73"></span></div>
-<div class="cq-r" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="15" height="15" rx="2.500"></rect><rect x="27" y="6" width="15" height="15" rx="2.500"></rect><rect x="6" y="27" width="15" height="15" rx="2.500"></rect><path d="M30 35l4 4 8-9"></path></svg></i>事業の<wbr>範囲</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>幅広い<wbr>警備</b><small><span class="nw">施設・機械・輸送など</span></small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><path d="M3 14l7 7L23 5" fill="none" stroke="#1E6CA6" stroke-width="3.2" stroke-linecap="square"/></svg><b>空港保安に<wbr>特化</b><small>検査から<wbr>航空機の<wbr>監視まで、<br>4つの<wbr>業務に<wbr>絞っています。</small></span></div>
-<div class="cq-r" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 29s-9-8.2-9-15a9 9 0 0 1 18 0c0 6.800-9 15-9 15z"></path><circle cx="24" cy="14" r="3.2"></circle><path d="M12 30c-4 1.200-6.500 3-6.500 5 0 4 8.300 7 18.500 7s18.500-3 18.500-7c0-2-2.500-3.800-6.500-5"></path></svg></i>活動の<wbr>場所</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>全国の<wbr>各地域</b><small>地域ごとの<wbr>拠点で<wbr>対応</small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><path d="M3 14l7 7L23 5" fill="none" stroke="#1E6CA6" stroke-width="3.2" stroke-linecap="square"/></svg><b>石垣島に<wbr>密着</b><small>空港の<wbr>近くに<br>拠点を<wbr>置いています。</small></span></div>
-<div class="cq-r" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15c0-5 5-8 12-8s12 3 12 8l-2 4H14z"></path><path d="M10 19h28M16 21v3a8 8 0 0 0 16 0v-3M8 42v-2a10 10 0 0 1 10-9h12a10 10 0 0 1 10 9v2"></path><path d="M24 10.500v4"></path></svg></i>体制の<wbr>特長</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>規模の<wbr>大きさ</b><small>対応できる<wbr>業務の<wbr>幅</small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><path d="M3 14l7 7L23 5" fill="none" stroke="#1E6CA6" stroke-width="3.2" stroke-linecap="square"/></svg><b>警察OBが<wbr>指導</b><small>地元の<wbr>スタッフが<wbr>中心の<br>チームです。</small></span></div>
-<div class="cq-r last" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 5.500V22c0 10-6.200 17-15 21C15.200 39 9 32 9 22V10.500z"></path><path d="M24 13.500c-1.300 0-1.900 1.300-1.900 2.800v4.200L14 25.300v2.500l8.100-2.300v4.700l-2.300 1.700v2l4.200-1.200 4.200 1.200v-2l-2.300-1.700v-4.700l8.100 2.300v-2.500l-8.100-4.800v-4.200c0-1.500-.6-2.800-1.900-2.800z" fill="currentColor" stroke="none"></path></svg></i>向いている<wbr>ご依頼</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>まとめて<wbr>任せる</b><small>複数の<wbr>地域や<wbr>施設を<wbr>一括で</small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><path d="M3 14l7 7L23 5" fill="none" stroke="#1E6CA6" stroke-width="3.2" stroke-linecap="square"/></svg><b>離島の<wbr>航空<wbr>保安の<wbr>構築</b><small>石垣島の<wbr>空港で<wbr>培った<wbr>ノウハウを<br>ほかの<wbr>空港の<wbr>体制づくりにも<wbr>活かします。</small></span></div>
+<div class="cq-r" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="15" height="15" rx="2.500"></rect><rect x="27" y="6" width="15" height="15" rx="2.500"></rect><rect x="6" y="27" width="15" height="15" rx="2.500"></rect><path d="M30 35l4 4 8-9"></path></svg></i>事業の<wbr>範囲</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>幅広い<wbr>警備</b><small><span class="nw">施設・機械・輸送など</span></small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1E6CA6"></circle><path d="M7.500 13.500l3.800 3.800 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path></svg><b>空港保安に<wbr>特化</b><small>検査から<wbr>航空機の<wbr>監視まで、<br>4つの<wbr>業務に<wbr>絞っています。</small></span></div>
+<div class="cq-r" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 29s-9-8.2-9-15a9 9 0 0 1 18 0c0 6.800-9 15-9 15z"></path><circle cx="24" cy="14" r="3.2"></circle><path d="M12 30c-4 1.200-6.500 3-6.500 5 0 4 8.300 7 18.500 7s18.500-3 18.500-7c0-2-2.500-3.800-6.500-5"></path></svg></i>活動の<wbr>場所</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>全国の<wbr>各地域</b><small>地域ごとの<wbr>拠点で<wbr>対応</small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1E6CA6"></circle><path d="M7.500 13.500l3.800 3.800 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path></svg><b>石垣島に<wbr>密着</b><small>空港の<wbr>近くに<br>拠点を<wbr>置いています。</small></span></div>
+<div class="cq-r" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15c0-5 5-8 12-8s12 3 12 8l-2 4H14z"></path><path d="M10 19h28M16 21v3a8 8 0 0 0 16 0v-3M8 42v-2a10 10 0 0 1 10-9h12a10 10 0 0 1 10 9v2"></path><path d="M24 10.500v4"></path></svg></i>体制の<wbr>特長</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>規模の<wbr>大きさ</b><small>対応できる<wbr>業務の<wbr>幅</small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1E6CA6"></circle><path d="M7.500 13.500l3.800 3.800 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path></svg><b>警察OBが<wbr>指導</b><small>地元の<wbr>スタッフが<wbr>中心の<br>チームです。</small></span></div>
+<div class="cq-r last" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 5.500V22c0 10-6.200 17-15 21C15.200 39 9 32 9 22V10.500z"></path><path d="M24 13.500c-1.300 0-1.900 1.300-1.900 2.800v4.200L14 25.300v2.500l8.100-2.300v4.700l-2.300 1.700v2l4.200-1.200 4.200 1.200v-2l-2.300-1.700v-4.700l8.100 2.300v-2.500l-8.100-4.800v-4.200c0-1.500-.6-2.800-1.900-2.800z" fill="currentColor" stroke="none"></path></svg></i>向いている<wbr>ご依頼</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>まとめて<wbr>任せる</b><small>複数の<wbr>地域や<wbr>施設を<wbr>一括で</small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1E6CA6"></circle><path d="M7.500 13.500l3.800 3.800 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path></svg><b>離島の<wbr>航空<wbr>保安の<wbr>構築</b><small>石垣島の<wbr>空港で<wbr>培った<wbr>ノウハウを<br>ほかの<wbr>空港の<wbr>体制づくりにも<wbr>活かします。</small></span></div>
 </div>
 <p class="cp-n">全国規模の<wbr>警備会社の<wbr>内容は、<wbr>一般的な<wbr>傾向です。</p>
 </div>
@@ -789,7 +787,7 @@ header>a{min-width:0}
 <li class="f-tr f-s" style="padding: 10px 22px 10px 16px; background: rgba(79,163,217,.18); font-size: 14px"><span class="nw">寮・住宅補助</span></li>
 </ul>
 <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center">
-<a href="recruit.html" data-mag style="display: inline-flex; align-items: center; gap: 14px; min-height: 62px; padding: 0 36px; background: #FFFFFF; color: #0B2756; font-weight: 700; font-size: 17px; border-radius: 2px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">採用情報を<wbr>見る</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
+<a href="recruit.html" data-mag style="display: inline-flex; align-items: center; gap: 14px; min-height: 62px; padding: 0 36px; background: #FFFFFF; color: #0B2756; font-weight: 700; font-size: 17px; border-radius: 10px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">採用情報を<wbr>見る</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
 <a href="tel:08066323188" style="color: #FFFFFF; font-size: 15px; text-decoration: none">採用電話 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">080-6632-3188</span></a>
 </div>
 </div>
@@ -819,7 +817,7 @@ header>a{min-width:0}
 <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.9; color: #C8D4E3"><span class="nw">お見積り・ご相談は</span><wbr>無料です。<br>フォームは、<wbr>1営業日以内に<wbr>お返事します。</p>
 <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.9; color: #C8D4E3">時間外も<wbr>フォームで<wbr>受け付け、<br>翌営業日に<wbr>ご連絡します。</p>
 <div style="margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center">
-<a href="#biz-form" class="btn-sheen" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #4FA3D9; color: #06101E; font-weight: 700; border-radius: 2px; text-decoration: none"><span class="fx">フォームで<wbr>相談する</span></a>
+<a href="#biz-form" class="btn-sheen" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #4FA3D9; color: #06101E; font-weight: 700; border-radius: 10px; text-decoration: none"><span class="fx">フォームで<wbr>相談する</span></a>
 <a href="tel:0743590256" style="font-size: 14px; color: #DCE5F1; text-decoration: none">業務の<wbr>ご相談 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: #FFFFFF">0743-59-0256</span></a>
 </div>
 </div>
@@ -829,7 +827,7 @@ header>a{min-width:0}
 <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.9; color: #44566F">募集要項と<wbr>応募フォームは、<br>採用ページに<wbr>あります。</p>
 <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.9; color: #44566F">電話でも<wbr>受け付けます。</p>
 <a href="tel:08066323188" style="margin-top: 22px; display: block; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #0E1E3A; text-decoration: none">080-6632-3188</a>
-<a href="recruit.html" style="margin-top: 20px; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 28px; background: #0E1E3A; color: #FFFFFF; font-weight: 700; border-radius: 2px; text-decoration: none"><span class="fx">採用情報を<wbr>見る</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
+<a href="recruit.html" style="margin-top: 20px; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 28px; background: #0E1E3A; color: #FFFFFF; font-weight: 700; border-radius: 10px; text-decoration: none"><span class="fx">採用情報を<wbr>見る</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
 </div>
 <div style="flex: 0.9 1 0; padding: 48px 40px; background: #FFFFFF; border-left: 1px solid #D5DDE8">
 <p style="margin: 0; font-size: 13px; color: #1E6CA6"><span class="nw">報道・地域の</span><wbr>方</p>
