@@ -98,6 +98,33 @@ textarea.ap-in{height:96px;padding-top:10px;resize:vertical}
 .sns-i{display:flex!important;flex-wrap:nowrap!important;gap:12px!important}
 .sns-i a{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid rgba(200,212,227,.45);border-radius:50%;color:#FFFFFF!important;text-decoration:none;transition:background .25s,color .25s}
 .sns-i a:hover,.sns-i a:focus-visible{background:#FFFFFF;color:#0B2756!important}
+.smap{display:grid!important;grid-template-columns:repeat(5,minmax(0,auto));gap:32px 40px!important;justify-content:space-between;width:100%;max-width:1200px;margin:0 auto 44px;padding-bottom:44px;border-bottom:1px solid rgba(143,191,227,.22);font-size:13px;line-height:1.6;box-sizing:border-box}
+.smap ul{margin:14px 0 0;padding:0;list-style:none}
+.smap li{margin:0}
+.smap a{display:inline-block;padding:6px 0;color:#C8D4E3;text-decoration:none}
+.smap a.h{font-size:15px;font-weight:700;color:#FFFFFF}
+.smap a:hover{color:#8FD0F5;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.smap{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px!important}.smap a{padding:8px 0}.smap ul{margin-top:4px}}
+section[id]{scroll-margin-top:84px}
+.day{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none}
+.day li{position:relative;padding-right:56px}
+.day li:last-child{padding-right:0}
+.day-i{display:flex;align-items:center;gap:16px}
+.day-i b{font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1;color:#1E6CA6}
+.day-i span{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;background:#EAF3FB;color:#0B2756;--ic-bg:#EAF3FB}
+.day h3{margin:20px 0 0;font-size:18px;line-height:1.6;font-weight:700}
+.day li:not(:last-child)::before,.day li:not(:last-child)::after{content:"";position:absolute;box-sizing:border-box}
+.day li:not(:last-child)::before{right:24px;top:51px;left:196px;height:2px;background:#4FA3D9}
+.day li:not(:last-child)::after{right:24px;top:45px;width:14px;height:14px;border-top:2px solid #4FA3D9;border-right:2px solid #4FA3D9;transform:rotate(45deg)}
+@media (max-width:1100px){
+.day{grid-template-columns:1fr;gap:56px}
+.day li,.day li:last-child{display:flex;align-items:center;gap:20px;padding:0}
+.day h3{margin:0}
+.day-i b{width:26px}
+.day-i span{width:88px;height:88px}.day-i svg{width:46px;height:46px}
+.day li:not(:last-child)::before{left:85px;right:auto;top:auto;bottom:-46px;width:2px;height:34px}
+.day li:not(:last-child)::after{left:79px;right:auto;top:auto;bottom:-46px;transform:rotate(135deg)}
+}
 .zoom img{transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
 .zoom:hover img{transform:scale(1.07)}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
@@ -133,7 +160,7 @@ header>a{min-width:0}
 <body>
 <div style="background: #17273D; color: #EEF3FA; font-family: 'Noto Sans JP', sans-serif">
 
-<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 20px 40px; background: #FFFFFF; border-bottom: 1px solid #DDE4EE">
+<header style="position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 20px 40px; background: #FFFFFF; border-bottom: 1px solid #DDE4EE">
 <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none"><img class="rec-logo" src="assets/logo.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73" style="display: block; height: 40px; width: auto"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .16em; color: #1E6CA6">RECRUIT</span></a>
 <nav aria-label="メイン" class="gnav">
 <a href="index.html">トップ</a>
@@ -210,7 +237,7 @@ header>a{min-width:0}
 </div>
 </section>
 
-<section style="padding: 110px 0; background: #FFFFFF; color: #17273D">
+<section id="training" style="padding: 110px 0; background: #FFFFFF; color: #17273D">
 <div class="br" style="margin-bottom: 72px">
 <div class="t"><h2 style="margin: 0 0 20px; font-size: 40px; font-weight: 900">研修と<wbr>資格</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #44566F">法定研修に<wbr>加えて、<wbr>警察OBが<wbr>指導します。</p>
@@ -231,7 +258,7 @@ header>a{min-width:0}
 </div>
 </section>
 
-<section style="padding: 110px 40px; background: #F3F6FA; color: #17273D">
+<section id="benefit" style="padding: 110px 40px; background: #F3F6FA; color: #17273D">
 <div style="max-width: 1200px; margin: 0 auto">
 <h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900">待遇・<wbr>制度</h2>
 <div class="cut-pad" style="background: #FFFFFF; padding: 48px 56px 56px">
@@ -250,15 +277,15 @@ header>a{min-width:0}
 </div>
 </section>
 
-<section style="padding: 110px 40px; background: #FFFFFF; color: #17273D">
+<section id="day" style="padding: 110px 40px; background: #FFFFFF; color: #17273D">
 <div style="max-width: 1200px; margin: 0 auto">
 <h2 style="margin: 0 0 40px; font-size: 40px; font-weight: 900">保安検査員の<wbr>1日</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 0; border-top: 2px solid #1E6CA6">
-<div style="padding: 24px 20px 0 0"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #1E6CA6">1</p><p style="margin: 0; font-size: 15px; line-height: 1.7"><span class="nw">出勤・朝の</span><wbr>打ち合わせ</p></div>
-<div style="padding: 24px 20px 0 0"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #1E6CA6">2</p><p style="margin: 0; font-size: 15px; line-height: 1.7">便に<wbr>合わせた<wbr>検査</p></div>
-<div style="padding: 24px 20px 0 0"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #1E6CA6">3</p><p style="margin: 0; font-size: 15px; line-height: 1.7">休憩</p></div>
-<div style="padding: 24px 20px 0 0"><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #1E6CA6">4</p><p style="margin: 0; font-size: 15px; line-height: 1.7"><span class="nw">振り返り・退勤</span></p></div>
-</div>
+<ol class="day">
+<li><div class="day-i"><b>1</b><span><svg aria-hidden="true" width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="13" r="5"></circle><circle cx="34" cy="13" r="5"></circle><path d="M5 34v-4a8 8 0 0 1 8-8h2a8 8 0 0 1 6 2.700M43 34v-4a8 8 0 0 0-8-8h-2a8 8 0 0 0-6 2.700"></path><rect x="16" y="28" width="16" height="13" rx="2"></rect><path d="M20 33h8M20 37h5"></path></svg></span></div><h3><span class="nw">出勤・朝の</span><wbr>打ち合わせ</h3></li>
+<li><div class="day-i"><b>2</b><span><svg aria-hidden="true" width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="16" width="26" height="24" rx="3"></rect><path d="M14 16v-5a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v5M14 23v10M20 23v10"></path><circle cx="34" cy="32" r="8" fill="var(--ic-bg,#fff)"></circle><path d="M30.500 32l2.500 2.500 4.500-4.800M40 38l4 4"></path></svg></span></div><h3>便に<wbr>合わせた<wbr>検査</h3></li>
+<li><div class="day-i"><b>3</b><span><svg aria-hidden="true" width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19h25v11a10 10 0 0 1-10 10h-5A10 10 0 0 1 9 30zM34 22h3a5 5 0 0 1 0 11h-3.500M16 13c0-3 3-3 3-6M25 13c0-3 3-3 3-6"></path></svg></span></div><h3>休憩</h3></li>
+<li><div class="day-i"><b>4</b><span><svg aria-hidden="true" width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7h20a3 3 0 0 1 3 3v14M12 7a3 3 0 0 0-3 3v28a3 3 0 0 0 3 3h12M15 16h14M15 23h9"></path><path d="M30 35h13M38 29.500l5.500 5.500-5.500 5.500"></path></svg></span></div><h3><span class="nw">振り返り・退勤</span></h3></li>
+</ol>
 </div>
 </section>
 
@@ -323,9 +350,15 @@ header>a{min-width:0}
 </section>
 
 <footer style="padding: 48px 40px 32px; background: #071C42; color: #C8D4E3; font-size: 13px">
+<nav aria-label="サイトマップ" class="smap">
+<div><a class="h" href="index.html">トップ</a><ul><li><a href="index.html#issue">求められている<wbr>こと</a></li><li><a href="index.html#service">業務の<wbr>範囲</a></li><li><a href="index.html#news">お知らせ</a></li></ul></div>
+<div><a class="h" href="index.html#strength">強み</a><ul><li><a href="index.html#ob">警察OBに<wbr>よる<wbr>指導</a></li><li><a href="index.html#compare">大手との<wbr>違い</a></li><li><a href="index.html#base">石垣島の<wbr>拠点</a></li></ul></div>
+<div><a class="h" href="company.html">会社情報</a><ul><li><a href="company.html#h-msg">役員メッセージ</a></li><li><a href="company.html#h-prof">会社概要</a></li><li><a href="company.html#h-base">拠点</a></li></ul></div>
+<div><a class="h" href="recruit.html">採用情報</a><ul><li><a href="recruit.html#training">研修と<wbr>資格</a></li><li><a href="recruit.html#benefit">待遇・<wbr>制度</a></li><li><a href="recruit.html#day">保安検査員の<wbr>1日</a></li><li><a href="recruit.html#jobs">募集要項</a></li><li><a href="recruit.html#apply">応募する</a></li></ul></div>
+<div><a class="h" href="index.html#contact">お問い合わせ</a><ul><li><a href="index.html#biz-form">業務の<wbr>ご相談</a></li><li><a href="faq.html">よく<wbr>ある<wbr>質問</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
+</nav>
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: center">
 <img src="assets/logo-w.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73" style="display: block; height: 38px; width: auto">
-<nav aria-label="フッター" style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="index.html" style="color: #C8D4E3; text-decoration: none">トップ</a><a href="company.html" style="color: #C8D4E3; text-decoration: none">会社情報</a><a href="faq.html" style="color: #C8D4E3; text-decoration: none">よく<wbr>ある<wbr>質問</a><a href="privacy.html" style="color: #C8D4E3; text-decoration: none">プライバシーポリシー</a></nav>
 <nav aria-label="SNS" class="sns-i"><a href="https://www.facebook.com/profile.php?id=100046068193399" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg></a><a href="https://twitter.com/kenichiTsutsui" target="_blank" rel="noopener" aria-label="X（旧Twitter）"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a><a href="https://www.instagram.com/sdj_tsutsui/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a></nav>
 </div>
 <p style="max-width: 1200px; margin: 24px auto 0; font-size: 12px; color: #8796AA">© セーフティ<wbr>ディフェンス<wbr>ジャパン株式会社</p>

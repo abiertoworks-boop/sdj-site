@@ -61,7 +61,7 @@ body,.jp{word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wra
 .br.bl>.m{grid-column:1/3}
 .br.bl>.t{grid-column:3;padding:0 0 0 64px}
 .iss-card{position:relative;padding:72px 0;background:#0B2756;border-top:1px solid #1C2C44;transform-origin:50% 0}
-.js-scrub .iss-card{position:sticky;top:calc(40px + var(--i) * 28px);transform:scale(calc(1 - var(--o,0) * .05));filter:brightness(calc(1 - var(--o,0) * .5))}
+.js-scrub .iss-card{position:sticky;top:calc(88px + var(--i) * 28px);transform:scale(calc(1 - var(--o,0) * .05));filter:brightness(calc(1 - var(--o,0) * .5))}
 .js-scrub .scrub{clip-path:inset(calc((1 - var(--p,1)) * 14%) calc((1 - var(--p,1)) * 10%))}
 .js-scrub .scrub img{transform:translateY(calc((.5 - var(--q,.5)) * 12%)) scale(calc(1.26 - var(--p,1) * .12))}
 .hs-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
@@ -218,6 +218,13 @@ textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:
 .sns-i{display:flex!important;flex-wrap:nowrap!important;gap:12px!important}
 .sns-i a{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid rgba(200,212,227,.45);border-radius:50%;color:#FFFFFF!important;text-decoration:none;transition:background .25s,color .25s}
 .sns-i a:hover,.sns-i a:focus-visible{background:#FFFFFF;color:#0B2756!important}
+.smap{display:grid!important;grid-template-columns:repeat(5,minmax(0,auto));gap:32px 40px!important;justify-content:space-between;width:100%;max-width:1200px;margin:0 auto 44px;padding-bottom:44px;border-bottom:1px solid rgba(143,191,227,.22);font-size:13px;line-height:1.6;box-sizing:border-box}
+.smap ul{margin:14px 0 0;padding:0;list-style:none}
+.smap li{margin:0}
+.smap a{display:inline-block;padding:6px 0;color:#C8D4E3;text-decoration:none}
+.smap a.h{font-size:15px;font-weight:700;color:#FFFFFF}
+.smap a:hover{color:#8FD0F5;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.smap{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px!important}.smap a{padding:8px 0}.smap ul{margin-top:4px}}
 .fly{--col:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:12px}
 .fly-l,.fly-b{position:absolute;left:0;right:0;top:19px;height:2px;background:#2F4F80}
 .fly-b{background:linear-gradient(90deg,#1E6CA6,#A8DBFF);transform-origin:0 50%}
@@ -262,6 +269,112 @@ textarea.bf-in{resize:vertical;border:1px solid #9FB0C6;padding:12px;margin-top:
 .hs-card{height:auto!important}
 .hs-img{flex:none;height:260px}
 }
+.smap{display:grid!important;grid-template-columns:repeat(5,minmax(0,auto));gap:32px 40px!important;justify-content:space-between;width:100%;max-width:1200px;margin:0 auto 44px;padding-bottom:44px;border-bottom:1px solid rgba(143,191,227,.22);font-size:13px;line-height:1.6;box-sizing:border-box}
+.smap ul{margin:14px 0 0;padding:0;list-style:none}
+.smap li{margin:0}
+.smap a{display:inline-block;padding:6px 0;color:#C8D4E3;text-decoration:none}
+.smap a.h{font-size:15px;font-weight:700;color:#FFFFFF}
+.smap a:hover{color:#8FD0F5;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.smap{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px!important}.smap a{padding:8px 0}.smap ul{margin-top:4px}}
+.top-hd{position:fixed;left:0;right:0;top:0;z-index:50;box-sizing:border-box;display:flex;gap:16px 32px;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(9,34,78,.94);border-bottom:1px solid rgba(143,191,227,.25)}
+#ob,#compare,#base,#news,#contact,#biz-form{scroll-margin-top:88px}
+.win-still.hero-im,.film-in .hero-im{position:absolute;inset:auto;right:0;bottom:70px;width:auto;height:calc((100% - 162px)/.757);max-width:none;max-height:65vw;object-fit:fill;object-position:0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.film-in .hero-im{bottom:calc(170px - max(100vh,700px) + 100vh - 100px);height:calc((max(100vh,700px) - 162px)/.757)}
+.win-hero .hero-copy{top:min(23%,200px)!important}
+.sky{--k:.62;position:relative;height:760px;overflow:hidden;background:#0B2756;color:#FFFFFF}
+.sky>img{position:absolute;max-width:none;will-change:transform}
+.sky-bg{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;transform-origin:50% 88%;transform:scale(calc(1.02 + var(--k)*.22))}
+.sky-pl{left:50%;top:50%;width:min(86vw,1240px);height:auto;transform-origin:50% 60%;transform:translate3d(calc(-50% + (var(--k) - .5)*46px),calc(-50% + (.6 - var(--k))*560px),0) rotate(calc((.55 - var(--k))*5deg)) scale(calc(.3 + var(--k)*.92));filter:drop-shadow(0 18px 26px rgba(9,34,78,.28))}
+.sky-ch{right:3%;top:.14em;transform:translate3d(0,calc((var(--k) - .5)*-120px),0)}
+.sky-sh,.sky-sh2{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,34,78,.62),rgba(9,34,78,0) 34%)}
+.sky-sh2{background:linear-gradient(0deg,rgba(9,34,78,.75),rgba(9,34,78,0) 34%)}
+.vs-i{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.vs-i span{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:linear-gradient(145deg,#1E6CA6,#123F7A);color:#FFFFFF;box-shadow:0 0 0 8px rgba(127,211,255,.1),0 14px 34px rgba(4,18,44,.45)}
+.vs-i .vs-n{margin:0;font-size:44px;line-height:1;color:rgba(143,191,227,.4)}
+.cp-w{margin-top:110px}
+.cp-w .cp-t{margin:0;font-size:clamp(26px,3vw,40px)}
+.cq{position:relative;margin-top:44px}
+.cq-r{display:grid;grid-template-columns:216px minmax(0,.86fr) minmax(0,1.14fr);align-items:stretch}
+.cq-r>span{display:flex;flex-direction:column;justify-content:center;padding:28px 30px}
+.cq .k{flex-direction:row!important;align-items:center;justify-content:flex-start!important;gap:16px;padding-left:0!important;font-size:15px;font-weight:700;color:#CFE6F7;border-bottom:1px solid rgba(143,191,227,.22)}
+.cq .k i{display:flex;flex:none;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:rgba(127,211,255,.12);color:#A8DBFF}
+.cq .o{background:rgba(143,191,227,.08);border-bottom:1px solid rgba(143,191,227,.16);color:#B7C8DF}
+.cq .o b{font-size:18px;line-height:1.6;font-weight:700;color:#DCE5F1}
+.cq .u{position:relative;padding-left:78px!important;background:#FFFFFF;color:#0B2756;border-bottom:1px solid #D9E4F0}
+.cq .u b{font-size:clamp(20px,1.9vw,26px);line-height:1.5;font-weight:900}
+.cq small{margin-top:6px;font-size:14px;line-height:1.75}
+.cq .u small{color:#3A506E}
+.cq em{display:none}
+.cq .ck{position:absolute;left:32px;top:50%;margin-top:-13px}
+.cq-h .o{border-radius:16px 0 0 0;font-size:15px;font-weight:700;text-align:center;color:#DCE5F1}
+.cq-h .k{border:0}
+.cq-h .u{margin-top:-18px;padding:26px 32px!important;align-items:center;border:0;border-radius:20px 20px 0 0;background:linear-gradient(120deg,#1E6CA6,#3F97D2)}
+.cq-h img{display:block;width:min(270px,100%);height:auto}
+.cq .last .o{border-radius:0 0 0 16px}
+.cq .last .u{padding-bottom:40px!important;border-radius:0 0 20px 20px;border:0;background:linear-gradient(120deg,#E3F2FD,#FFFFFF 70%)}
+.cq .last .u b{color:#1E6CA6}
+.cq::after{content:"";position:absolute;z-index:-1;right:0;top:0;bottom:0;width:44%;border-radius:20px;box-shadow:0 30px 70px rgba(2,12,34,.6),0 0 60px rgba(79,163,217,.28)}
+.vs{isolation:isolate}
+.ob{position:relative;z-index:1;background:#FFFFFF;color:#17273D;padding:0 0 110px}
+.ob-t{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}
+.ob-m{position:relative;min-height:600px;overflow:hidden}
+.ob-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.ob-x{padding:96px 5% 84px 64px}
+.ob-l{display:inline-block;margin:0 0 22px;padding:7px 18px;border-radius:999px;background:#0B2756;color:#FFFFFF;font-size:14px;font-weight:700}
+.ob-x h3{margin:0;font-size:clamp(28px,3.2vw,46px);line-height:1.4;font-weight:900;color:#0B2756}
+.ob-x .ob-s{margin:24px 0 28px;font-size:clamp(17px,1.4vw,20px);line-height:1.8;font-weight:700;color:#1E6CA6}
+.ob-x p{margin:0 0 16px;font-size:16px;line-height:2;color:#2E4260}
+.ob-x p.ob-l{font-size:14px;line-height:1.6;color:#FFFFFF;margin-bottom:22px}
+.ob-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1240px;margin:64px auto 0;padding:0 5%}
+.ob-g>div{padding:40px 32px 36px;border-radius:20px;background:#EFF5FB}
+.ob-i{display:flex;align-items:center;justify-content:center;width:100px;height:100px;border-radius:50%;background:#0B2756;color:#A8DBFF;--ic-bg:#0B2756}
+.ob-g h4{margin:26px 0 12px;font-size:20px;line-height:1.55;font-weight:900;color:#0B2756}
+.ob-g p{margin:0;font-size:15px;line-height:1.95;color:#2E4260}
+@media (min-width:721px) and (max-width:1180px){.ob-g{grid-template-columns:1fr}.ob-g>div{display:grid;grid-template-columns:100px 1fr;gap:0 28px}.ob-g .ob-i{grid-row:1/3}.ob-g h4{margin-top:4px}.cq-r{grid-template-columns:170px minmax(0,.86fr) minmax(0,1.14fr)}.cq .k{gap:10px;font-size:14px}.cq .k i{width:44px;height:44px}.cq-r>span{padding:24px 18px}}
+@media (max-width:900px){
+.top-hd{padding:12px 20px!important}
+.logo-img{height:32px!important}
+.win.win-hero,.pf-on .win.win-hero{--h:max(430px,118vw);height:auto!important;min-height:max(100svh,calc(var(--h)*.757 + 410px))!important;padding-bottom:calc(70px + var(--h)*.757 + 18px)!important;box-sizing:border-box;background:linear-gradient(180deg,#0B2756 30%,#2A527F)!important}
+.pf-on .win-hero .win-still{display:block}
+.win-still.hero-im{right:auto;left:50%;height:var(--h);max-height:none;transform:translateX(-69.5%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}
+.film-in .hero-im{display:none}
+.hs-l{display:none}
+.win-hero .hero-copy{position:relative!important;top:auto!important;left:auto!important;right:auto!important;padding:92px 5% 0!important}
+.hero-copy h1{font-size:clamp(32px,9.2vw,64px)!important}
+.hero-copy .sub-en{margin-top:16px!important}
+.hero-copy .hero-p{margin-top:16px!important;font-size:15px!important;line-height:1.8!important}
+.hero-copy .hero-b{margin-top:20px!important;gap:10px!important;flex-wrap:nowrap!important}
+.hero-copy .hero-b a{min-height:52px!important;padding:0 18px!important;font-size:14px!important;gap:8px!important;white-space:nowrap}
+.sky{height:520px}
+.sky-pl{width:104vw;transform:translate3d(-50%,calc(-50% + (.6 - var(--k))*330px),0) rotate(calc((.55 - var(--k))*5deg)) scale(calc(.34 + var(--k)*.86))}
+.ob{padding-bottom:72px}
+.ob-t{display:block}
+.ob-m{min-height:0;height:300px}
+.ob-x{padding:48px 20px 0}
+.ob-g{margin-top:44px;padding:0 20px}
+}
+@media (max-width:720px){
+.ob-g{grid-template-columns:1fr;gap:16px}
+.ob-g>div{padding:28px 24px}
+.ob-i{width:80px;height:80px}.ob-i svg{width:44px;height:44px}
+.ob-g h4{margin-top:18px}
+.vs-i span{width:80px;height:80px}.vs-i svg{width:44px;height:44px}
+.cp-w{margin-top:72px}
+.cq{margin-top:28px;display:grid;gap:28px}
+.cq::after{display:none}
+.cq-r{display:grid;grid-template-columns:1fr;border-radius:18px;overflow:hidden;background:#123F7A}
+.cq .cq-h{display:none}
+.cq .k,.cq .k:first-child{padding:16px 20px!important;border:0;color:#FFFFFF;font-size:17px}
+.cq .k i{width:48px;height:48px;border-radius:14px}
+.cq .o{padding:16px 20px;border:0;background:#0F3366}
+.cq .u,.cq .last .u{padding:20px 20px 24px 62px!important;border:0;border-radius:0}
+.cq .last .o{border-radius:0}
+.cq em{display:block;margin-bottom:2px;font-style:normal;font-size:12px;font-weight:700;color:#8FBFE3}
+.cq .u em{color:#1E6CA6}
+.cq .ck{left:20px;top:24px;margin:0}
+}
+@media (max-width:389px){.hero-copy .hero-b a{flex:none;padding:0 14px!important;font-size:13px!important}.hero-copy .hero-b a svg{margin-left:4px!important}}
+@media (max-width:350px){.hero-copy .hero-b{flex-wrap:wrap!important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 .mb,.edge,.dr,.dr-bg{display:none}
 @media (max-width:900px){
@@ -295,38 +408,8 @@ header>a{min-width:0}
 <body>
 <div id="page-root" class="" style="position: relative; overflow: clip; background: #FFFFFF; color: #0E1E3A; font-family: 'Noto Sans JP', sans-serif">
 <div class="jp">
-
-<div class="pf" aria-hidden="true">
-<div class="film-cam">
-<div class="film-floor"></div>
-<div class="film-ring">
-<div class="film-panel"><div class="film-in"><img class="fbg" src="assets/film-open.jpg" alt=""><img class="ffg" src="assets/film-open.jpg" alt=""></div><div class="film-shade"></div></div>
-<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
-<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
-<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
-<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
-<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
-<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
-</div>
-</div>
-<div class="film-fx"></div>
-</div>
-
-<section id="top" class="win win-hero" style="position: relative; height: 940px; overflow: hidden; background: #0B2756; color: #FFFFFF">
-<img class="win-still" src="assets/film-open.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.04); animation: heroZoom 16s cubic-bezier(.16,1,.3,1) .6s both">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,34,78,.84) 0%, rgba(9,34,78,.52) 42%, rgba(9,34,78,.08) 72%, rgba(9,34,78,.28) 100%)"></div>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,34,78,.6) 0%, rgba(9,34,78,0) 22%, rgba(9,34,78,0) 64%, rgba(9,34,78,.9) 100%)"></div>
-<div aria-hidden="true" class="grid-bg" style="position: absolute; inset: 0; opacity: .8"></div>
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 102%; height: 140px; background: linear-gradient(180deg, rgba(79,163,217,0), rgba(79,163,217,.16) 85%, rgba(143,191,227,.9) 100%); opacity: 0; animation: scanDown 7s cubic-bezier(.45,0,.2,1) 1.4s infinite"></div>
-
-<div aria-hidden="true" class="hud-frame" style="position: absolute; inset: 120px 40px 190px; pointer-events: none">
-<div style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-left: 2px solid #8FBFE3; border-top: 2px solid #8FBFE3; transform-origin: 0 0; animation: cornerIn .8s cubic-bezier(.16,1,.3,1) 1s both"></div>
-<div style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; border-right: 2px solid #8FBFE3; border-top: 2px solid #8FBFE3; transform-origin: 100% 0; animation: cornerIn .8s cubic-bezier(.16,1,.3,1) 1.08s both"></div>
-<p style="position: absolute; right: 64px; top: 8px; margin: 0; display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; background: rgba(6,14,26,.6); border: 1px solid rgba(143,191,227,.35); font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .28em; color: #FFFFFF; text-shadow: 0 1px 6px rgba(6,14,26,.9)"><span class="dot"></span>MONITORING</p>
-</div>
-
-<header style="position: absolute; left: 0; right: 0; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 28px 40px">
-<a href="#top" class="logo-a" style="display: block; line-height: 0"><img class="logo-img" src="assets/logo-w.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73" style="display: block; height: 44px; width: auto"></a>
+<header class="top-hd">
+<a href="#top" class="logo-a" style="display: block; line-height: 0"><img class="logo-img" src="assets/logo-w.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73" style="display: block; height: 40px; width: auto"></a>
 <nav aria-label="メイン" class="gnav on-dark">
 <a href="index.html" aria-current="page">トップ</a>
 <a href="index.html#strength">強み</a>
@@ -351,28 +434,43 @@ header>a{min-width:0}
 </div>
 
 
+<div class="pf" aria-hidden="true">
+<div class="film-cam">
+<div class="film-floor"></div>
+<div class="film-ring">
+<div class="film-panel"><div class="film-in"><img class="hero-im" src="assets/hero-team.jpg" alt="" width="2000" height="1414"></div><div class="film-shade"></div></div>
+<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+<div class="film-panel"><div class="film-in"><canvas class="film-bg"></canvas><canvas class="film-cv"></canvas></div><div class="film-shade"></div></div>
+</div>
+</div>
+<div class="film-fx"></div>
+</div>
+
+<section id="top" class="win win-hero" style="position: relative; height: 940px; overflow: hidden; background: #0B2756; color: #FFFFFF">
+<img class="win-still hero-im" src="assets/hero-team.jpg" alt="打ち合わせをする3人の保安スタッフ" width="2000" height="1414">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,34,78,.7) 0%, rgba(9,34,78,.4) 34%, rgba(9,34,78,0) 54%)" class="hs-l"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,34,78,.7) 0%, rgba(9,34,78,0) 14%)"></div>
+<div aria-hidden="true" class="grid-bg" style="position: absolute; inset: 0; opacity: .8"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 102%; height: 140px; background: linear-gradient(180deg, rgba(79,163,217,0), rgba(79,163,217,.16) 85%, rgba(143,191,227,.9) 100%); opacity: 0; animation: scanDown 7s cubic-bezier(.45,0,.2,1) 1.4s infinite"></div>
+
+
+
 <div class="hero-copy" style="position: absolute; left: 5%; right: 5%; top: 214px; z-index: 4">
-<h1 aria-label="ひとつ上の安心を　一歩先行く安心を" style="margin: 0; font-size: clamp(36px, 7.6vw, 118px); line-height: 1.16; font-weight: 900; letter-spacing: .01em">
+<h1 aria-label="ひとつ上の安心を　一歩先行く安心を" style="margin: 0; font-size: clamp(34px, 5vw, 100px); line-height: 1.2; font-weight: 900; letter-spacing: .01em">
 <span aria-hidden="true" style="display: block; white-space: nowrap"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.150s both">ひ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.195s both">と</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.240s both">つ</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.285s both">上</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.330s both">の</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.375s both">安</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.420s both">心</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.465s both">を</span></span>
 <span aria-hidden="true" style="display: block; white-space: nowrap; padding-left: .5em"><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.510s both">一</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.555s both">歩</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.600s both">先</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.645s both">行</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.690s both">く</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.735s both">安</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.780s both">心</span><span style="display: inline-block; -webkit-text-stroke: 1px transparent; animation: trace 1.6s cubic-bezier(.2,.7,.2,1) 1.825s both">を</span></span>
 </h1>
 <p class="sub-en" style="margin: 30px 0 0; display: flex; align-items: center; gap: 18px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(14px, 1.3vw, 19px); font-weight: 700; letter-spacing: .42em; color: #BFE0F7; text-shadow: 0 1px 8px rgba(6,14,26,.9); animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2s both">ONE LEVEL OF SECURITY<span class="tag-line" aria-hidden="true" style="flex: 0 0 72px; height: 1px; background: #8FBFE3"></span></p>
-<p style="margin: 32px 0 0; max-width: 30em; font-size: 17px; line-height: 2; color: #DCE5F1; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.2s both">石垣空港で、<wbr>旅客と<wbr>手荷物の<wbr>安全を<wbr>確かめる。<br>空の<wbr>玄関口を<wbr>守る、<wbr>保安検査の<wbr>専門チームです。</p>
-<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.4s both">
+<p class="hero-p" style="margin: 28px 0 0; max-width: 30em; font-size: 17px; line-height: 2; color: #DCE5F1; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.2s both">石垣空港で、<wbr>旅客と<wbr>手荷物の<wbr>安全を<wbr>確かめる。<br>空の<wbr>玄関口を<wbr>守る、<wbr>保安検査の<wbr>専門チームです。</p>
+<div class="hero-b" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.4s both">
 <a href="#contact" class="btn-sheen" data-mag style="display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 34px; background: #4FA3D9; color: #06101E; font-weight: 700; font-size: 16px; border-radius: 999px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">業務の<wbr>ご相談</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
 <a href="recruit.html" data-mag style="background: #FFFFFF; color: #0B2756; border: 0; font-weight: 700; display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; font-size: 16px; border-radius: 999px; text-decoration: none; transition: transform .4s cubic-bezier(.16,1,.3,1)"><span class="fx">採用情報を<wbr>見る</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-left: 12px"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></a>
 </div>
 </div>
-
-<div class="brk brk-ice hide-sp hero-panel" style="position: absolute; right: 5%; top: 430px; z-index: 4; width: 300px; animation: fadeUp .8s cubic-bezier(.16,1,.3,1) 2.6s both">
-<div style="padding: 22px 24px; background: rgba(9,34,78,.62); backdrop-filter: blur(8px)">
-<p style="margin: 0; font-size: 12px; letter-spacing: .14em; color: #8FBFE3">業務を<wbr>行う<wbr>場所</p>
-<p style="margin: 14px 0 0; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700"><span class="dot"></span>石垣空港</p>
-<p style="margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(143,191,227,.3); font-size: 12px; line-height: 1.7; color: #A9BBD1">島の<wbr>空の<wbr>玄関口で、<br>保安検査を<wbr>担っています。</p>
-</div>
-</div>
-
-
 
 <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 9; background: #0B2756; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transform: translateY(-100%); animation: ldOut .55s cubic-bezier(.8,0,.2,1) .9s both">
 <div style="display: flex; overflow: hidden; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .3em"><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.00s both">S</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.03s both">A</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.06s both">F</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.09s both">E</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.12s both">T</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.15s both">Y</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.18s both"> </span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.21s both">D</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.24s both">E</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.27s both">F</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.30s both">E</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.33s both">N</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.36s both">S</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.39s both">E</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.42s both"> </span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.45s both">J</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.48s both">A</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.51s both">P</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.54s both">A</span><span style="display: inline-block; animation: ldUp .5s cubic-bezier(.16,1,.3,1) 0.57s both">N</span></div>
@@ -478,16 +576,15 @@ header>a{min-width:0}
 </div>
 
 <section id="service" class="has-win" aria-labelledby="h-service" style="position: relative; padding: 0; background: #FFFFFF">
-<div class="rv split" style="position: relative; margin-top: 0; height: 660px; background: #0B2756">
-<div class="sp-b">
-<img class="kb" src="assets/svc-sky.jpg" alt="夕焼けの滑走路から飛び立つ旅客機" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; animation-delay: -8s">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,34,78,.7), rgba(9,34,78,0) 38%, rgba(9,34,78,0) 58%, rgba(9,34,78,.75))"></div>
-<p class="big-ch" aria-hidden="true" style="right: 3%; top: .14em">空</p>
+<div class="sky">
+<img class="sky-bg" src="assets/svc-sky-bg.jpg" alt="" width="1800" height="1273">
+<div class="sky-sh" aria-hidden="true"></div>
+<p class="big-ch sky-ch" aria-hidden="true">空</p>
+<img class="sky-pl" src="assets/svc-plane.webp" alt="夕焼けの滑走路から飛び立つ旅客機" width="1590" height="900">
+<div class="sky-sh2" aria-hidden="true"></div>
 <div style="position: absolute; right: 5%; bottom: 40px; z-index: 2; text-align: right; color: #FFFFFF">
 <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #FFFFFF">石垣空港</p>
 <p style="margin: 6px 0 0; font-size: 22px; font-weight: 700">旅客の<wbr>保安検査<br>（国際線にも<wbr>対応）</p>
-</div>
-
 </div>
 </div>
 <div style="background: #0F2C5C; color: #FFFFFF; padding: 96px 5% 110px">
@@ -571,22 +668,41 @@ header>a{min-width:0}
 <div class="hs-bar" aria-hidden="true"><i></i></div>
 </div>
 </div>
+<section id="ob" class="ob" aria-labelledby="h-ob">
+<div class="ob-t">
+<div class="ob-m"><img src="assets/iss-seminar.jpg" alt="講師の話を聞く、制服のスタッフたち"></div>
+<div class="ob-x">
+<p class="ob-l">警察OBに<wbr>よる<wbr>指導</p>
+<h3 id="h-ob">警察官と<wbr>して<br>現場で<wbr>活躍してきた<br>警備ノウハウを<wbr>還元</h3>
+<p class="ob-s">現場経験豊富な<wbr>セキュリティー技術を<br>新人にも<wbr>惜しみなく<wbr>伝授します。</p>
+<p>警備会社と<wbr>して<wbr>大切なのは、<br>万が<wbr>一の<wbr>トラブルが<wbr>起こる<wbr>前に<wbr>リスクを<wbr>予測し、<br>未然に<wbr>防ぐ<wbr>ことです。</p>
+<p>警察官と<wbr>して<wbr>活躍してきた<wbr>OBたち経営陣が、<br>その<wbr>ノウハウを<wbr>活かしてリスクを<wbr>分析し、<br>現場の<wbr>スタッフにも<wbr>丁寧に<wbr>指導しています。</p>
+</div>
+</div>
+<div class="ob-g">
+<div class="rv"><span class="ob-i"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15c0-5 5-8 12-8s12 3 12 8l-2 4H14z"></path><path d="M10 19h28M16 21v3a8 8 0 0 0 16 0v-3M8 42v-2a10 10 0 0 1 10-9h12a10 10 0 0 1 10 9v2"></path><path d="M24 10.500v4"></path></svg></span><h4>警察OBに<wbr>よる<wbr>警備実地の<wbr>提供</h4><p>部隊<wbr>活動の<wbr>経験が<wbr>豊富な<wbr>警察OBと、<br>その<wbr>指導と<wbr>教育を<wbr>受けた<wbr>警備員に<wbr>よる<br>警備体制を<wbr>提供します。</p></div>
+<div class="rv"><span class="ob-i"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7v31a3 3 0 0 0 3 3h31"></path><path d="M14 31l8-9 6 5 6-8"></path><circle cx="35" cy="17" r="7"></circle><path d="M40 22l4 4"></path></svg></span><h4>多角的な<wbr><span class="nw">リスク分析・アドバイス</span></h4><p><span class="nw">警備・企業防衛に</span><wbr>関わる<wbr>法律の<wbr>知識を<wbr>持ち、<br>実務に<wbr>対応してきた<wbr>警察OBが<br>多角的に<wbr>分析し、<wbr>的確に<wbr>助言します。</p></div>
+<div class="rv"><span class="ob-i"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 11a16 16 0 1 0 15.500 12"></path><path d="M24 18v9l6 4M34 7l-7 9h8l-5 8"></path></svg></span><h4>幅広い<wbr>ご相談への<wbr>素早い<wbr>対応</h4><p>保安の<wbr>体制づくりから<wbr>日々の<wbr>困りごとまで、<br>幅広く<wbr>伺います。<wbr>フォームには<br>1営業日以内に<wbr>お返事します。</p></div>
+</div>
+</section>
 <div class="vs rv">
 <h3 class="vs-h">島の<wbr>玄関口に、<br>専門チームが<wbr>いる<wbr>こと。</h3>
 <div class="vs-g">
-<div><p class="vs-n">01</p><h4>石垣島に<wbr>拠点を<wbr>置く</h4><p>地元の<wbr>スタッフが<wbr>中心です。<br>空港の<wbr>近くに<wbr>拠点を<wbr>置いています。</p></div>
-<div><p class="vs-n">02</p><h4>空港保安に<wbr>絞っている</h4><p>業務を<wbr>空港の<wbr>保安検査に<wbr>絞り、<br>手順の<wbr>確認を<wbr>続けています。</p></div>
-<div><p class="vs-n">03</p><h4>相談しやすい</h4><p><span class="nw">お見積り・ご相談は</span><wbr>無料です。<br>フォームには、<wbr>1営業日以内に<wbr>お返事します。</p></div>
+<div><div class="vs-i"><span><svg aria-hidden="true" width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 29s-9-8.2-9-15a9 9 0 0 1 18 0c0 6.800-9 15-9 15z"></path><circle cx="24" cy="14" r="3.2"></circle><path d="M12 30c-4 1.200-6.500 3-6.500 5 0 4 8.300 7 18.500 7s18.500-3 18.500-7c0-2-2.500-3.800-6.500-5"></path></svg></span><p class="vs-n">01</p></div><h4>石垣島に<wbr>拠点を<wbr>置く</h4><p>地元の<wbr>スタッフが<wbr>中心です。<br>空港の<wbr>近くに<wbr>拠点を<wbr>置いています。</p></div>
+<div><div class="vs-i"><span><svg aria-hidden="true" width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 5.500V22c0 10-6.200 17-15 21C15.200 39 9 32 9 22V10.500z"></path><path d="M24 13.500c-1.300 0-1.900 1.300-1.900 2.800v4.200L14 25.300v2.500l8.100-2.300v4.700l-2.300 1.700v2l4.200-1.200 4.200 1.200v-2l-2.300-1.700v-4.700l8.100 2.300v-2.500l-8.100-4.800v-4.200c0-1.500-.6-2.800-1.900-2.800z" fill="currentColor" stroke="none"></path></svg></span><p class="vs-n">02</p></div><h4>空港保安に<wbr>絞っている</h4><p>業務を<wbr>空港の<wbr>保安検査に<wbr>絞り、<br>手順の<wbr>確認を<wbr>続けています。</p></div>
+<div><div class="vs-i"><span><svg aria-hidden="true" width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h26a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H18l-8 7v-7H6a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"></path><path d="M11 16h16M11 21.500h10"></path><path d="M40 17h2a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-2v6l-7-6h-8"></path></svg></span><p class="vs-n">03</p></div><h4>相談しやすい</h4><p><span class="nw">お見積り・ご相談は</span><wbr>無料です。<br>フォームには、<wbr>1営業日以内に<wbr>お返事します。</p></div>
 </div>
-<h4 class="cp-t">規模の<wbr>大きな<wbr>会社と、<wbr>どう<wbr>違うのか。</h4>
-<div class="cp" role="table" aria-label="全国規模の警備会社とSDJの違い">
-<div class="cp-r cp-h" role="row"><span role="columnheader"></span><span role="columnheader">全国規模の<wbr>警備会社</span><span role="columnheader" class="us">SDJ</span></div>
-<div class="cp-r" role="row"><span role="rowheader" class="cp-k">事業の<wbr>範囲</span><span role="cell" class="cp-o" data-l="全国規模の警備会社"><span class="nw">施設・機械・輸送など</span><br>幅広い<wbr>警備</span><span role="cell" class="us" data-l="SDJ">空港保安に<br>絞っています</span></div>
-<div class="cp-r" role="row"><span role="rowheader" class="cp-k">活動の<wbr>場所</span><span role="cell" class="cp-o" data-l="全国規模の警備会社">全国の<wbr>各地域</span><span role="cell" class="us" data-l="SDJ">石垣島の<br>石垣空港</span></div>
-<div class="cp-r" role="row"><span role="rowheader" class="cp-k">体制の<wbr>特長</span><span role="cell" class="cp-o" data-l="全国規模の警備会社">規模の<wbr>大きさと<br>対応できる<wbr>業務の<wbr>幅</span><span role="cell" class="us" data-l="SDJ">地元の<wbr>スタッフが<wbr>中心<br>警察OBが<wbr>指導</span></div>
-<div class="cp-r" role="row"><span role="rowheader" class="cp-k">向いている<wbr>ご依頼</span><span role="cell" class="cp-o" data-l="全国規模の警備会社">複数の<wbr>地域や<wbr>施設を<br>まとめて<wbr>任せたい<wbr>とき</span><span role="cell" class="us" data-l="SDJ">石垣空港の<wbr>保安検査を<br>専門チームに<wbr>任せたい<wbr>とき</span></div>
+<div id="compare" class="cp-w">
+<h4 class="cp-t">規模の<wbr>大きな<wbr>会社と、<br>どう<wbr>違うのか。</h4>
+<div class="cq" role="table" aria-label="全国規模の警備会社とSDJの違い">
+<div class="cq-r cq-h" role="row"><span role="columnheader" class="k" aria-label="比較の項目"></span><span role="columnheader" class="o">全国規模の<wbr>警備会社</span><span role="columnheader" class="u"><img src="assets/logo-w.png" alt="SDJ セーフティディフェンスジャパン" width="502" height="73"></span></div>
+<div class="cq-r" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="15" height="15" rx="2.500"></rect><rect x="27" y="6" width="15" height="15" rx="2.500"></rect><rect x="6" y="27" width="15" height="15" rx="2.500"></rect><path d="M30 35l4 4 8-9"></path></svg></i>事業の<wbr>範囲</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>幅広い<wbr>警備</b><small><span class="nw">施設・機械・輸送など</span></small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1E6CA6"></circle><path d="M7.500 13.500l3.800 3.800 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path></svg><b>空港保安に<wbr>特化</b><small>検査から<wbr>航空機の<wbr>監視まで、<br>4つの<wbr>業務に<wbr>絞っています。</small></span></div>
+<div class="cq-r" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 29s-9-8.2-9-15a9 9 0 0 1 18 0c0 6.800-9 15-9 15z"></path><circle cx="24" cy="14" r="3.2"></circle><path d="M12 30c-4 1.200-6.500 3-6.500 5 0 4 8.300 7 18.500 7s18.500-3 18.500-7c0-2-2.500-3.800-6.500-5"></path></svg></i>活動の<wbr>場所</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>全国の<wbr>各地域</b><small>地域ごとの<wbr>拠点で<wbr>対応</small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1E6CA6"></circle><path d="M7.500 13.500l3.800 3.800 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path></svg><b>石垣島に<wbr>密着</b><small>空港の<wbr>近くに<br>拠点を<wbr>置いています。</small></span></div>
+<div class="cq-r" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15c0-5 5-8 12-8s12 3 12 8l-2 4H14z"></path><path d="M10 19h28M16 21v3a8 8 0 0 0 16 0v-3M8 42v-2a10 10 0 0 1 10-9h12a10 10 0 0 1 10 9v2"></path><path d="M24 10.500v4"></path></svg></i>体制の<wbr>特長</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>規模の<wbr>大きさ</b><small>対応できる<wbr>業務の<wbr>幅</small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1E6CA6"></circle><path d="M7.500 13.500l3.800 3.800 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path></svg><b>警察OBが<wbr>指導</b><small>地元の<wbr>スタッフが<wbr>中心の<br>チームです。</small></span></div>
+<div class="cq-r last" role="row"><span role="rowheader" class="k"><i><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 5.500V22c0 10-6.200 17-15 21C15.200 39 9 32 9 22V10.500z"></path><path d="M24 13.500c-1.300 0-1.900 1.300-1.900 2.800v4.200L14 25.300v2.500l8.100-2.300v4.700l-2.300 1.700v2l4.200-1.200 4.200 1.200v-2l-2.300-1.700v-4.700l8.100 2.300v-2.500l-8.100-4.800v-4.200c0-1.500-.6-2.800-1.900-2.800z" fill="currentColor" stroke="none"></path></svg></i>向いている<wbr>ご依頼</span><span role="cell" class="o"><em>全国規模の<wbr>警備会社</em><b>まとめて<wbr>任せる</b><small>複数の<wbr>地域や<wbr>施設を<wbr>一括で</small></span><span role="cell" class="u"><em>SDJ</em><svg aria-hidden="true" class="ck" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1E6CA6"></circle><path d="M7.500 13.500l3.800 3.800 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path></svg><b>離島の<wbr>航空<wbr>保安の<wbr>構築</b><small>石垣島の<wbr>空港で<wbr>培った<wbr>ノウハウを<br>ほかの<wbr>空港の<wbr>体制づくりにも<wbr>活かします。</small></span></div>
 </div>
 <p class="cp-n">全国規模の<wbr>警備会社の<wbr>内容は、<wbr>一般的な<wbr>傾向です。</p>
+</div>
 </div>
 </section>
 
@@ -717,9 +833,15 @@ header>a{min-width:0}
 
 <footer style="position: relative; overflow: hidden; padding: 80px 0 48px; background: #09224E; color: #A3B4CB">
 <div aria-hidden="true" style="overflow: hidden"><div class="mq" style="gap: 64px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(64px, 11vw, 176px); line-height: 1; letter-spacing: -.01em; color: transparent; -webkit-text-stroke: 1.5px rgba(143,191,227,.32); animation: mqFlow 60s linear infinite"><span>SAFETY DEFENSE JAPAN</span><span>SAFETY DEFENSE JAPAN</span><span>SAFETY DEFENSE JAPAN</span><span>SAFETY DEFENSE JAPAN</span></div></div>
-<div style="margin-top: 48px; padding: 28px 5% 0; border-top: 1px solid #1C2C44; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div style="margin-top: 48px; padding: 44px 5% 0; border-top: 1px solid #1C2C44; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<nav aria-label="サイトマップ" class="smap">
+<div><a class="h" href="index.html">トップ</a><ul><li><a href="index.html#issue">求められている<wbr>こと</a></li><li><a href="index.html#service">業務の<wbr>範囲</a></li><li><a href="index.html#news">お知らせ</a></li></ul></div>
+<div><a class="h" href="index.html#strength">強み</a><ul><li><a href="index.html#ob">警察OBに<wbr>よる<wbr>指導</a></li><li><a href="index.html#compare">大手との<wbr>違い</a></li><li><a href="index.html#base">石垣島の<wbr>拠点</a></li></ul></div>
+<div><a class="h" href="company.html">会社情報</a><ul><li><a href="company.html#h-msg">役員メッセージ</a></li><li><a href="company.html#h-prof">会社概要</a></li><li><a href="company.html#h-base">拠点</a></li></ul></div>
+<div><a class="h" href="recruit.html">採用情報</a><ul><li><a href="recruit.html#training">研修と<wbr>資格</a></li><li><a href="recruit.html#benefit">待遇・<wbr>制度</a></li><li><a href="recruit.html#day">保安検査員の<wbr>1日</a></li><li><a href="recruit.html#jobs">募集要項</a></li><li><a href="recruit.html#apply">応募する</a></li></ul></div>
+<div><a class="h" href="index.html#contact">お問い合わせ</a><ul><li><a href="index.html#biz-form">業務の<wbr>ご相談</a></li><li><a href="faq.html">よく<wbr>ある<wbr>質問</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
+</nav>
 <img src="assets/logo-w.png" alt="SDJ セーフティディフェンスジャパン株式会社" width="502" height="73" style="display: block; height: 40px; width: auto">
-<nav aria-label="フッター" class="ft-nav"><a href="company.html">会社情報</a><a href="faq.html">よく<wbr>ある<wbr>質問</a><a href="recruit.html">採用情報</a><a href="#biz-form">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav>
 <nav aria-label="SNS" class="sns-i"><a href="https://www.facebook.com/profile.php?id=100046068193399" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg></a><a href="https://twitter.com/kenichiTsutsui" target="_blank" rel="noopener" aria-label="X（旧Twitter）"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a><a href="https://www.instagram.com/sdj_tsutsui/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a></nav>
 <span style="font-size: 12px">© セーフティ<wbr>ディフェンス<wbr>ジャパン株式会社</span>
 </div>
@@ -788,6 +910,25 @@ header>a{min-width:0}
     window.addEventListener('resize', function () { setup(); tick(); });
     setup(); tick();
   }
+  function skyRun(root) {
+  var sk = root.querySelector('.sky');
+  if (!sk || window.innerHeight >= 1500) return null;
+  var cur = -1, raf = 0, alive = true;
+  function want() { var r = sk.getBoundingClientRect(), vh = window.innerHeight; return Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))); }
+  function tick() {
+    raf = 0; if (!alive) return;
+    var w = want(), g = w - cur;
+    cur = cur < 0 || Math.abs(g) < 0.0006 ? w : cur + g * 0.12;
+    sk.style.setProperty('--k', cur.toFixed(4));
+    if (cur !== w) req();
+  }
+  function req() { if (!raf && alive) raf = requestAnimationFrame(tick); }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  req();
+  return function () { alive = false; window.removeEventListener('scroll', req); window.removeEventListener('resize', req); };
+  }
+  if (!reduce()) skyRun(root);
   function flyRun(root) {
   var fl = root.querySelector('.fly');
   if (!fl) return null;
@@ -920,11 +1061,11 @@ header>a{min-width:0}
     var tt = k > 0 ? clamp((s - fs[k]) / Math.max(1, fe[k] - fs[k])) : 0;
     var th, pull = 0;
     if (u < 1) {
-      var from = -(k - 1) * A - D, to = -k * A + D;
+      var from = k === 1 ? 0 : -(k - 1) * A - D, to = -k * A + D;
       th = from + (to - from) * ease(u);
       pull = Math.sin(Math.PI * u);
     } else {
-      th = -k * A + D - 2 * D * smooth(tt);
+      th = k === 0 ? 0 : -k * A + D - 2 * D * smooth(tt);
     }
     if (fx) { var fo = u < 1 ? Math.sin(Math.PI * u) : 0; fx.style.opacity = fo.toFixed(3); fx.style.backgroundPosition = (100 - u * 100).toFixed(1) + '% 0'; }
     ring.style.transform = 'translateZ(' + (-R - pull * W * 0.7).toFixed(1) + 'px) rotateY(' + th.toFixed(3) + 'deg)';
@@ -934,7 +1075,7 @@ header>a{min-width:0}
       var vis = Math.abs(rel) < A * 1.6;
       p.style.visibility = vis ? 'visible' : 'hidden';
       if (!vis) return;
-      var z = fit ? 1 : (j === k ? 1.06 - 0.06 * tt : 1.06);
+      var z = fit || j === 0 ? 1 : (j === k ? 1.06 - 0.06 * tt : 1.06);
       if (inner[j]) inner[j].style.transform = 'translate3d(' + (rel / A * W * (fit ? 0.03 : 0.07)).toFixed(1) + 'px,0,0) scale(' + z.toFixed(3) + ')';
       if (shade[j]) shade[j].style.opacity = Math.min(0.28, Math.abs(rel) / A * 0.35).toFixed(3);
     });
